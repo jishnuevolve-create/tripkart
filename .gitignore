@@ -1,0 +1,6 @@
+node_modules/
+# Captured enquiries (personal data) – never commit
+data/enquiries.*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
