@@ -44,7 +44,7 @@ const { packages } = JSON.parse(read("data/packages.json"));
 function card(p, headingLevel = 3) {
   const h = `h${headingLevel}`;
   const meta = p.duration ? esc(p.duration) : "Tailored to your dates";
-  return `          <article class="package-card reveal" data-categories="${p.categories.join(" ")}">
+  return `          <article class="package-card reveal" data-categories="${p.categories.join(" ")}" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="${img(p.image, 800)}" srcset="${img(p.image, 480)} 480w, ${img(p.image, 800)} 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="${esc(p.imageAlt)}" width="800" height="620">
               <span class="package-region">${icon("pin")}${esc(p.region)}</span>
@@ -71,6 +71,29 @@ function inject(html, name, content) {
 let index = read("index.html").replace(/(\s(?:href|src|action)=")\.\//g, "$1/");
 index = inject(index, "packages", packages.map((p) => card(p)).join("\n"));
 index = inject(index, "destlist", packages.map((p) => `                <option value="${esc(p.region === p.name ? p.name : p.name.replace(/ (Escape|Wonders|Getaway|Experience|Discovery|Exploration|Road Trip|Heritage|Backwaters)$/, ""))}">`).join("\n"));
+
+const intl = packages.filter((p) => p.categories.includes("international"));
+const dom = packages.filter((p) => p.categories.includes("domestic"));
+const feat = packages.find((p) => p.slug === "greece-exploration") || packages[0];
+const megaLink = (p) => `                    <li><a href="/packages/${p.slug}/"><img src="${img(p.image, 120, 120)}" alt="" width="44" height="44" loading="lazy"><span><strong>${esc(p.name)}</strong><small>${esc(p.region)}</small></span></a></li>`;
+const megaHtml = `                  <div class="mega-col">
+                    <p class="mega-title">International</p>
+                    <ul>
+${intl.map(megaLink).join("\n")}
+                    </ul>
+                  </div>
+                  <div class="mega-col">
+                    <p class="mega-title">Across India</p>
+                    <ul>
+${dom.map(megaLink).join("\n")}
+                    </ul>
+                    <a class="mega-all" href="/packages/">View all packages ${icon("arrow")}</a>
+                  </div>
+                  <a class="mega-feature" href="/packages/${feat.slug}/">
+                    <img src="${img(feat.image, 640)}" alt="${esc(feat.imageAlt)}" loading="lazy">
+                    <span class="mega-feature-body"><span class="bp-label">Featured</span><strong>${esc(feat.name)}</strong><span>${esc(feat.tagline)}</span></span>
+                  </a>`;
+index = inject(index, "megamenu", megaHtml);
 write("index.html", index);
 
 /* ---------------- shared chrome for sub-pages ---------------- */

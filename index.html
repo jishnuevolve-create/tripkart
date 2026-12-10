@@ -86,57 +86,120 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a href="./" class="brand" aria-label="Tripcart home">
-        <img src="./assets/img/tripcart-logo.png" alt="Tripcart – Plan. Book. Go." width="427" height="159" class="brand-logo">
-      </a>
-      <nav class="main-nav" id="main-nav" aria-label="Main">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#packages">Holiday Packages</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#contact">Contact</a></li>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <p class="topbar-loc"><svg class="icon"><use href="#i-pin"/></svg> Emerald Mall, Mavoor Road, Calicut</p>
+        <ul class="topbar-links">
+          <li><a href="tel:+919207744114"><svg class="icon"><use href="#i-phone"/></svg> +91 9207 744114</a></li>
+          <li><a href="mailto:info@flytripcart.com"><svg class="icon"><use href="#i-mail"/></svg> info@flytripcart.com</a></li>
+          <li><a href="https://instagram.com/flytripcart" target="_blank" rel="noopener" aria-label="Tripcart on Instagram"><svg class="icon"><use href="#i-instagram"/></svg> @flytripcart</a></li>
         </ul>
-        <div class="nav-mobile-extra">
-          <a class="btn btn-primary btn-block" href="#plan">Plan Your Trip</a>
-          <a class="nav-mobile-contact" href="tel:+919207744114"><svg class="icon"><use href="#i-phone"/></svg> +91 9207 744114</a>
-        </div>
-      </nav>
-      <div class="header-actions">
-        <a class="icon-btn" data-wa data-wa-text="Hi Tripcart, I'd like help planning a trip." href="https://wa.me/919207744114" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
-          <svg class="icon"><use href="#i-whatsapp"/></svg>
-        </a>
-        <a class="btn btn-primary header-cta" href="#plan">Plan Your Trip</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu" data-nav-toggle>
-          <span></span><span></span><span></span>
-        </button>
       </div>
+    </div>
+    <div class="header-shell">
+      <div class="header-inner">
+        <a href="./" class="brand" aria-label="Tripcart home">
+          <img src="./assets/img/tripcart-logo.png" alt="Tripcart – Plan. Book. Go." width="427" height="159" class="brand-logo">
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li class="has-mega">
+              <a href="#packages" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-packages">Holiday Packages <svg class="icon chev"><use href="#i-chev-r"/></svg></a>
+              <div class="mega" id="mega-packages">
+                <div class="mega-inner">
+<!-- megamenu:start -->
+                  <div class="mega-col">
+                    <p class="mega-title">International</p>
+                    <ul>
+                    <li><a href="./packages/maldives-escape/"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Maldives Escape</strong><small>Maldives</small></span></a></li>
+                    <li><a href="./packages/switzerland-wonders/"><img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Switzerland Wonders</strong><small>Switzerland</small></span></a></li>
+                    <li><a href="./packages/bali-getaway/"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Bali Getaway</strong><small>Indonesia</small></span></a></li>
+                    <li><a href="./packages/dubai-experience/"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Dubai Experience</strong><small>United Arab Emirates</small></span></a></li>
+                    <li><a href="./packages/thailand-discovery/"><img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Thailand Discovery</strong><small>Thailand</small></span></a></li>
+                    <li><a href="./packages/greece-exploration/"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Greece Exploration</strong><small>Greece</small></span></a></li>
+                    </ul>
+                  </div>
+                  <div class="mega-col">
+                    <p class="mega-title">Across India</p>
+                    <ul>
+                    <li><a href="./packages/kerala-backwaters/"><img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Kerala Backwaters</strong><small>Kerala, India</small></span></a></li>
+                    <li><a href="./packages/ladakh-road-trip/"><img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Ladakh Road Trip</strong><small>Ladakh, India</small></span></a></li>
+                    <li><a href="./packages/rajasthan-heritage/"><img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=70" alt="" width="44" height="44" loading="lazy"><span><strong>Rajasthan Heritage</strong><small>Rajasthan, India</small></span></a></li>
+                    </ul>
+                    <a class="mega-all" href="./packages/">View all packages <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  </div>
+                  <a class="mega-feature" href="./packages/greece-exploration/">
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Whitewashed houses and blue domes of Santorini overlooking the Aegean Sea" loading="lazy">
+                    <span class="mega-feature-body"><span class="bp-label">Featured</span><strong>Greece Exploration</strong><span>Whitewashed villages, blue domes and Aegean sunsets.</span></span>
+                  </a>
+<!-- megamenu:end -->
+                </div>
+              </div>
+            </li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="nav-mobile-extra">
+            <a class="btn btn-primary btn-block" href="#plan">Plan Your Trip</a>
+            <a class="nav-mobile-contact" href="tel:+919207744114"><svg class="icon"><use href="#i-phone"/></svg> +91 9207 744114</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-btn" data-wa data-wa-text="Hi Tripcart, I'd like help planning a trip." href="https://wa.me/919207744114" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
+            <svg class="icon"><use href="#i-whatsapp"/></svg>
+          </a>
+          <a class="btn header-cta" href="#plan"><span>Plan Your Trip</span><span class="cta-orb"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu" data-nav-toggle>
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <span class="scroll-progress" aria-hidden="true"><span data-progress></span></span>
     </div>
   </header>
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
-             srcset="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=2400&amp;q=65 2400w"
-             sizes="100vw" alt="Wooden jetty leading to an overwater villa in a calm Maldives lagoon at sunset" fetchpriority="high">
+      <!-- Slides: each carries the data the boarding pass flips to -->
+      <div class="hero-media" data-parallax-hero>
+        <figure class="hero-slide is-active" data-slide data-code="MLE" data-city="Malé, Maldives" data-season="Nov – Apr" data-ideal="Couples" data-stay="Water villa" data-href="packages/maldives-escape/" data-name="Maldives">
+          <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
+               srcset="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=2400&amp;q=65 2400w"
+               sizes="100vw" alt="Wooden jetty leading to an overwater villa in a calm Maldives lagoon at sunset" fetchpriority="high">
+        </figure>
+        <figure class="hero-slide" data-slide data-code="ZRH" data-city="Zurich, Switzerland" data-season="Jun – Sep" data-ideal="Families" data-stay="Alpine hotel" data-href="packages/switzerland-wonders/" data-name="Switzerland">
+          <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
+               srcset="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&amp;fit=crop&amp;w=2400&amp;q=65 2400w"
+               sizes="100vw" alt="Snow-capped Swiss Alps above a green valley and lake" decoding="async" fetchpriority="low">
+        </figure>
+        <figure class="hero-slide" data-slide data-code="DPS" data-city="Denpasar, Bali" data-season="Apr – Oct" data-ideal="Honeymooners" data-stay="Pool villa" data-href="packages/bali-getaway/" data-name="Bali">
+          <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
+               srcset="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&amp;fit=crop&amp;w=2400&amp;q=65 2400w"
+               sizes="100vw" alt="Terraced green rice fields surrounded by palms in Bali" decoding="async" fetchpriority="low">
+        </figure>
+        <figure class="hero-slide" data-slide data-code="DXB" data-city="Dubai, UAE" data-season="Nov – Mar" data-ideal="Families" data-stay="City resort" data-href="packages/dubai-experience/" data-name="Dubai">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
+               srcset="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=2400&amp;q=65 2400w"
+               sizes="100vw" alt="Dubai skyline with Burj Khalifa at dusk" decoding="async" fetchpriority="low">
+        </figure>
       </div>
-      <div class="container hero-inner">
+      <div class="container hero-inner" data-hero-copy>
         <div class="hero-copy">
-          <p class="eyebrow eyebrow-light reveal">Travel <span aria-hidden="true">•</span> Explore <span aria-hidden="true">•</span> Experience</p>
-          <h1 class="hero-title reveal" id="hero-title">Your Journey to <em>Extraordinary</em> Places</h1>
-          <p class="hero-lead reveal">Discover breathtaking destinations, personalised holiday experiences and unforgettable memories with Tripcart.</p>
-          <div class="hero-ctas reveal">
+          <p class="eyebrow eyebrow-light hero-in" style="--i:0">Travel <span aria-hidden="true">•</span> Explore <span aria-hidden="true">•</span> Experience</p>
+          <h1 class="hero-title" id="hero-title" data-split-hero>Your Journey to <em>Extraordinary</em> Places</h1>
+          <p class="hero-lead hero-in" style="--i:6">Discover breathtaking destinations, personalised holiday experiences and unforgettable memories with Tripcart.</p>
+          <div class="hero-ctas hero-in" style="--i:7">
             <a class="btn btn-accent btn-lg" href="#plan">Plan Your Trip <svg class="icon"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-glass btn-lg" href="#packages">Explore Destinations</a>
           </div>
         </div>
 
-        <!-- Signature: boarding-pass card -->
-        <a class="boarding-pass reveal" href="./packages/maldives-escape/" aria-label="Featured: Maldives Escape. View package">
+        <!-- Signature: boarding-pass card, updates with the active slide -->
+        <a class="boarding-pass hero-in" style="--i:8" href="./packages/maldives-escape/" data-bp aria-live="polite">
           <div class="bp-main">
             <div class="bp-head">
               <span class="bp-label">Featured escape</span>
@@ -151,14 +214,14 @@
                 <span></span><svg class="icon"><use href="#i-plane"/></svg><span></span>
               </div>
               <div class="bp-right">
-                <span class="bp-code">MLE</span>
-                <span class="bp-city">Malé, Maldives</span>
+                <span class="bp-code bp-flip" data-bp-code>MLE</span>
+                <span class="bp-city" data-bp-city>Malé, Maldives</span>
               </div>
             </div>
             <dl class="bp-meta">
-              <div><dt>Best season</dt><dd>Nov – Apr</dd></div>
-              <div><dt>Ideal for</dt><dd>Couples</dd></div>
-              <div><dt>Stay</dt><dd>Water villa</dd></div>
+              <div><dt>Best season</dt><dd data-bp-season>Nov – Apr</dd></div>
+              <div><dt>Ideal for</dt><dd data-bp-ideal>Couples</dd></div>
+              <div><dt>Stay</dt><dd data-bp-stay>Water villa</dd></div>
             </dl>
           </div>
           <div class="bp-stub" aria-hidden="true">
@@ -166,19 +229,35 @@
           </div>
         </a>
       </div>
-      <a href="#services" class="scroll-cue" aria-label="Scroll to services">
-        <span class="scroll-cue-line"></span>
-        <span class="scroll-cue-text">Scroll</span>
-      </a>
+
+      <div class="container hero-foot">
+        <div class="hero-dots" role="tablist" aria-label="Featured destinations" data-hero-dots></div>
+        <a href="#services" class="scroll-cue" aria-label="Scroll to services">
+          <span class="scroll-cue-text">Scroll to explore</span>
+          <span class="scroll-cue-line"></span>
+        </a>
+      </div>
     </section>
 
     <!-- ============ TRUST STRIP ============ -->
     <div class="trust-strip" aria-label="About Tripcart at a glance">
       <div class="container trust-inner">
-        <p><svg class="icon"><use href="#i-pin"/></svg> Based at Emerald Mall, Calicut</p>
-        <p><svg class="icon"><use href="#i-plane"/></svg> Domestic &amp; international flights</p>
-        <p><svg class="icon"><use href="#i-palm"/></svg> Customised holiday packages</p>
-        <p><svg class="icon"><use href="#i-passport"/></svg> Visa &amp; passport assistance</p>
+        <p class="reveal"><svg class="icon"><use href="#i-pin"/></svg> Based at Emerald Mall, Calicut</p>
+        <p class="reveal"><svg class="icon"><use href="#i-plane"/></svg> Domestic &amp; international flights</p>
+        <p class="reveal"><svg class="icon"><use href="#i-palm"/></svg> Customised holiday packages</p>
+        <p class="reveal"><svg class="icon"><use href="#i-passport"/></svg> Visa &amp; passport assistance</p>
+      </div>
+    </div>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Destinations we plan">
+      <div class="marquee-track" data-marquee>
+        <div class="marquee-group">
+          <span>Maldives</span><i aria-hidden="true">✦</i><span>Switzerland</span><i aria-hidden="true">✦</i><span>Bali</span><i aria-hidden="true">✦</i><span>Dubai</span><i aria-hidden="true">✦</i><span>Thailand</span><i aria-hidden="true">✦</i><span>Greece</span><i aria-hidden="true">✦</i><span>Kerala</span><i aria-hidden="true">✦</i><span>Ladakh</span><i aria-hidden="true">✦</i><span>Rajasthan</span><i aria-hidden="true">✦</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Maldives</span><i>✦</i><span>Switzerland</span><i>✦</i><span>Bali</span><i>✦</i><span>Dubai</span><i>✦</i><span>Thailand</span><i>✦</i><span>Greece</span><i>✦</i><span>Kerala</span><i>✦</i><span>Ladakh</span><i>✦</i><span>Rajasthan</span><i>✦</i>
+        </div>
       </div>
     </div>
 
@@ -188,14 +267,14 @@
         <div class="section-head split">
           <div>
             <p class="eyebrow reveal">What we do</p>
-            <h2 class="section-title reveal" id="services-title">Everything your trip needs, <em>under one roof</em></h2>
+            <h2 class="section-title reveal" id="services-title" data-split>Everything your trip needs, <em>under one roof</em></h2>
           </div>
           <p class="section-sub reveal">From the first flight search to the visa stamp, one Tripcart team handles every part of your journey — so you deal with people who already know your plans.</p>
         </div>
 
         <div class="services-grid">
           <article class="service-card service-feature reveal">
-            <img class="service-bg" loading="lazy" decoding="async"
+            <img class="service-bg" data-parallax="50" loading="lazy" decoding="async"
                  src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&amp;fit=crop&amp;w=900&amp;q=70"
                  srcset="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w"
                  sizes="(max-width: 900px) 100vw, 40vw" alt="Palm tree and sun loungers on a white-sand tropical beach">
@@ -238,12 +317,19 @@
       </div>
     </section>
 
+    <!-- ============ MANIFESTO (scroll text fill) ============ -->
+    <section class="manifesto" aria-label="Our approach">
+      <div class="container">
+        <p class="manifesto-text" data-fill>From the first enquiry to the final boarding call, Tripcart plans flights, hotels, visas and holidays as <em>one journey</em> — personally, by a Calicut team that picks up when you call.</p>
+      </div>
+    </section>
+
     <!-- ============ PACKAGES ============ -->
     <section class="section packages" id="packages" aria-labelledby="packages-title">
       <div class="container">
         <div class="section-head center">
           <p class="eyebrow reveal">Holiday packages</p>
-          <h2 class="section-title reveal" id="packages-title">Discover Your Next <em>Destination</em></h2>
+          <h2 class="section-title reveal" id="packages-title" data-split>Discover Your Next <em>Destination</em></h2>
           <p class="section-sub reveal">Handpicked travel experiences for every kind of traveller. Every itinerary is tailored to your dates, budget and pace.</p>
         </div>
 
@@ -258,7 +344,7 @@
 
         <div class="package-grid" data-package-grid aria-live="polite">
 <!-- packages:start -->
-          <article class="package-card reveal" data-categories="international honeymoon">
+          <article class="package-card reveal" data-categories="international honeymoon" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Aerial view of overwater villas above a turquoise lagoon in the Maldives" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Maldives</span>
@@ -273,7 +359,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="international family honeymoon">
+          <article class="package-card reveal" data-categories="international family honeymoon" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Waterfall and chalets in a green Swiss alpine valley beneath cliffs" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Switzerland</span>
@@ -288,7 +374,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="international honeymoon adventure">
+          <article class="package-card reveal" data-categories="international honeymoon adventure" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Ulun Danu Beratan water temple on a calm lake in Bali" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Indonesia</span>
@@ -303,7 +389,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="international family">
+          <article class="package-card reveal" data-categories="international family" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Dubai skyline with Burj Khalifa at dusk" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>United Arab Emirates</span>
@@ -318,7 +404,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="international family adventure">
+          <article class="package-card reveal" data-categories="international family adventure" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Longtail boats moored on a beach below limestone cliffs in Thailand" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Thailand</span>
@@ -333,7 +419,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="international honeymoon">
+          <article class="package-card reveal" data-categories="international honeymoon" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Whitewashed houses and blue domes of Santorini overlooking the Aegean Sea" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Greece</span>
@@ -348,7 +434,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="domestic family honeymoon">
+          <article class="package-card reveal" data-categories="domestic family honeymoon" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Traditional houseboat on a palm-fringed backwater canal in Kerala" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Kerala, India</span>
@@ -363,7 +449,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="domestic adventure">
+          <article class="package-card reveal" data-categories="domestic adventure" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Mountain road winding through the snow-capped Himalayan landscape of Ladakh" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ladakh, India</span>
@@ -378,7 +464,7 @@
               </div>
             </div>
           </article>
-          <article class="package-card reveal" data-categories="domestic family">
+          <article class="package-card reveal" data-categories="domestic family" data-cursor="View">
             <div class="package-media">
               <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" alt="Hawa Mahal palace facade in Jaipur with camels in the street" width="800" height="620">
               <span class="package-region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Rajasthan, India</span>
@@ -407,7 +493,7 @@
       <div class="container why-inner">
         <div class="why-intro">
           <p class="eyebrow reveal">Why Tripcart</p>
-          <h2 class="section-title reveal" id="why-title">More Than Just Travel. <em>We Create Experiences.</em></h2>
+          <h2 class="section-title reveal" id="why-title" data-split>More Than Just Travel. <em>We Create Experiences.</em></h2>
           <p class="section-sub reveal">Customer satisfaction is the priority that has kept Tripcart moving forward, year after year. Here's what that looks like when you plan with us.</p>
           <a class="btn btn-primary reveal" href="#plan">Talk to a travel expert <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
@@ -439,11 +525,11 @@
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
-        <figure class="about-media reveal">
+        <figure class="about-media reveal-mask">
           <img loading="lazy" decoding="async"
-               src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1000&amp;q=70"
-               srcset="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w"
-               sizes="(max-width: 900px) 100vw, 50vw" alt="Travel planning flat lay with a map, camera, notebook and passport">
+               src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&amp;fit=crop&amp;w=1000&amp;q=70"
+               srcset="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w"
+               sizes="(max-width: 900px) 100vw, 50vw" alt="Resort pool and palm-lined beach under a clear sky">
           <figcaption class="about-badge">
             <span class="about-badge-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
             <span><strong>Visit us in Calicut</strong>Emerald Mall, Mavoor Road</span>
@@ -451,54 +537,99 @@
         </figure>
         <div class="about-copy">
           <p class="eyebrow reveal">About Tripcart</p>
-          <h2 class="section-title reveal" id="about-title">Crafting Memorable <em>Travel Experiences</em></h2>
+          <h2 class="section-title reveal" id="about-title" data-split>Crafting Memorable <em>Travel Experiences</em></h2>
           <p class="reveal">Tripcart is a full-service travel company dedicated to making travel planning simpler, smoother and more enjoyable. From airline reservations and international and domestic flight tickets to customised holiday packages, hotel reservations and visa and passport services, we help travellers plan their journeys with confidence.</p>
           <p class="reveal">Our experienced team focuses on personalised assistance and customer satisfaction, supporting travellers through every stage of their journey.</p>
-          <ul class="about-steps reveal" aria-label="How we work">
-            <li><strong>Plan</strong><span>Tell us your idea</span></li>
-            <li><strong>Book</strong><span>We arrange the details</span></li>
-            <li><strong>Go</strong><span>You enjoy the journey</span></li>
-          </ul>
           <a class="btn btn-primary reveal" href="#contact">Discover More About Us <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- ============ GALLERY ============ -->
-    <section class="section gallery" id="destinations" aria-labelledby="gallery-title">
-      <div class="container">
-        <div class="section-head split">
+    <!-- ============ PROCESS (pinned) ============ -->
+    <section class="process" id="how" aria-labelledby="how-title">
+      <div class="container process-inner">
+        <div class="process-media" aria-hidden="true">
+          <div class="process-frame">
+            <img class="is-active" data-step-img="0" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="">
+            <img data-step-img="1" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="">
+            <img data-step-img="2" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="">
+            <div class="process-ticket">
+              <span class="bp-label">Now boarding</span>
+              <strong data-step-label>Plan</strong>
+              <span class="process-bar"><span data-step-bar></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="process-steps">
+          <div class="process-intro">
+            <p class="eyebrow reveal">How it works</p>
+            <h2 class="section-title reveal" id="how-title" data-split>Three steps to your <em>next journey</em></h2>
+          </div>
+          <article class="process-step is-active" data-step="0">
+            <span class="process-num">Step 1</span>
+            <h3>Plan</h3>
+            <p>Tell us where you'd like to go, when, who's travelling and the kind of trip you have in mind. We listen first, then suggest destinations, routes and stays that fit your budget.</p>
+          </article>
+          <article class="process-step" data-step="1">
+            <span class="process-num">Step 2</span>
+            <h3>Book</h3>
+            <p>We arrange the pieces together: flight tickets, hotel reservations, holiday itineraries and visa or passport paperwork, confirmed with you before anything is booked.</p>
+          </article>
+          <article class="process-step" data-step="2">
+            <span class="process-num">Step 3</span>
+            <h3>Go</h3>
+            <p>Travel with your documents in order and a Calicut team a call or WhatsApp message away, from the first boarding gate to the flight home.</p>
+            <a class="btn btn-primary" href="#plan">Start with step one <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESTINATIONS REEL (pinned horizontal scroll) ============ -->
+    <section class="reel" id="destinations" aria-labelledby="gallery-title" data-reel>
+      <div class="reel-pin">
+        <div class="container reel-head">
           <div>
             <p class="eyebrow reveal">Travel inspiration</p>
-            <h2 class="section-title reveal" id="gallery-title">Explore the World, <em>One Experience at a Time</em></h2>
+            <h2 class="section-title reveal" id="gallery-title" data-split>Explore the World, <em>One Experience at a Time</em></h2>
           </div>
-          <p class="section-sub reveal">Beaches, mountains, cities and cultures — tell us which one is calling you.</p>
+          <div class="reel-meta reveal">
+            <p class="section-sub">Beaches, mountains, cities and cultures — tell us which one is calling you.</p>
+            <span class="reel-progress" aria-hidden="true"><span data-reel-bar></span></span>
+          </div>
         </div>
-        <div class="gallery-grid">
-          <a class="g-item g-a reveal" href="#plan" data-enquire-dest="Beach holiday">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=1100&amp;q=70 1100w" sizes="(max-width: 700px) 100vw, 40vw" alt="Aerial view of boats over turquoise water beside a white beach">
-            <span class="g-label">Tropical beaches</span>
-          </a>
-          <a class="g-item g-b reveal" href="#plan" data-enquire-dest="Mountain holiday">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Mountain peaks rising above a sea of clouds at sunrise">
-            <span class="g-label">Mountain escapes</span>
-          </a>
-          <a class="g-item g-c reveal" href="#plan" data-enquire-dest="Luxury resort stay">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Luxury resort with an illuminated pool at dusk">
-            <span class="g-label">Luxury resorts</span>
-          </a>
-          <a class="g-item g-d reveal" href="#plan" data-enquire-dest="City break">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&amp;fit=crop&amp;w=700&amp;q=70" alt="Eiffel Tower and the Paris skyline at twilight">
-            <span class="g-label">City breaks</span>
-          </a>
-          <a class="g-item g-e reveal" href="#plan" data-enquire-dest="Cultural tour">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&amp;fit=crop&amp;w=700&amp;q=70" alt="Taj Mahal reflected in its long garden pool">
-            <span class="g-label">Culture &amp; heritage</span>
-          </a>
-          <a class="g-item g-f reveal" href="#plan" data-enquire-dest="Adventure trip">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Hikers with backpacks on a mountain trail">
-            <span class="g-label">Adventure travel</span>
-          </a>
+        <div class="reel-viewport">
+          <div class="reel-track" data-reel-track>
+            <a class="reel-card" href="#plan" data-enquire-dest="Beach holiday" data-cursor="Plan this">
+              <span class="reel-img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w" sizes="(max-width: 700px) 80vw, 34vw" alt="Aerial view of boats over turquoise water beside a white beach"></span>
+              <span class="reel-caption"><span class="reel-label">Tropical beaches</span><span class="reel-sub">Maldives · Thailand · Bali</span></span>
+            </a>
+            <a class="reel-card" href="#plan" data-enquire-dest="Mountain holiday" data-cursor="Plan this">
+              <span class="reel-img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w" sizes="(max-width: 700px) 80vw, 34vw" alt="Mountain peaks rising above a sea of clouds at sunrise"></span>
+              <span class="reel-caption"><span class="reel-label">Mountain escapes</span><span class="reel-sub">Switzerland · Ladakh · Kashmir</span></span>
+            </a>
+            <a class="reel-card" href="#plan" data-enquire-dest="Luxury resort stay" data-cursor="Plan this">
+              <span class="reel-img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w" sizes="(max-width: 700px) 80vw, 34vw" alt="Luxury resort with an illuminated pool at dusk"></span>
+              <span class="reel-caption"><span class="reel-label">Luxury resorts</span><span class="reel-sub">Overwater villas to palace hotels</span></span>
+            </a>
+            <a class="reel-card" href="#plan" data-enquire-dest="City break" data-cursor="Plan this">
+              <span class="reel-img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w" sizes="(max-width: 700px) 80vw, 34vw" alt="Eiffel Tower and the Paris skyline at twilight"></span>
+              <span class="reel-caption"><span class="reel-label">City breaks</span><span class="reel-sub">Dubai · Paris · Singapore</span></span>
+            </a>
+            <a class="reel-card" href="#plan" data-enquire-dest="Cultural tour" data-cursor="Plan this">
+              <span class="reel-img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w" sizes="(max-width: 700px) 80vw, 34vw" alt="Taj Mahal reflected in its long garden pool"></span>
+              <span class="reel-caption"><span class="reel-label">Culture &amp; heritage</span><span class="reel-sub">Rajasthan · Agra · Greece</span></span>
+            </a>
+            <a class="reel-card" href="#plan" data-enquire-dest="Adventure trip" data-cursor="Plan this">
+              <span class="reel-img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w" sizes="(max-width: 700px) 80vw, 34vw" alt="Hikers with backpacks on a mountain trail"></span>
+              <span class="reel-caption"><span class="reel-label">Adventure travel</span><span class="reel-sub">Treks, road trips &amp; camps</span></span>
+            </a>
+            <div class="reel-card reel-end">
+              <p class="eyebrow eyebrow-light">Not sure yet?</p>
+              <p class="reel-end-title">Tell us the feeling. <em>We'll find the place.</em></p>
+              <a class="btn btn-accent" href="#plan">Ask a travel expert <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -508,7 +639,7 @@
       <div class="container">
         <div class="section-head center">
           <p class="eyebrow reveal">Traveller stories</p>
-          <h2 class="section-title reveal" id="stories-title">Stories From Our <em>Happy Travellers</em></h2>
+          <h2 class="section-title reveal" id="stories-title" data-split>Stories From Our <em>Happy Travellers</em></h2>
         </div>
         <!-- Rendered from TRIPCART.testimonials in js/config.js (genuine reviews only) -->
         <div class="stories-wrap" data-testimonials>
@@ -528,7 +659,7 @@
     <!-- ============ ENQUIRY ============ -->
     <section class="enquiry" id="plan" aria-labelledby="plan-title">
       <div class="enquiry-media">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1800&amp;q=65" srcset="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=900&amp;q=65 900w, https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1800&amp;q=65 1800w" sizes="100vw" alt="">
+        <img data-parallax="90" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1800&amp;q=65" srcset="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=900&amp;q=65 900w, https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1800&amp;q=65 1800w" sizes="100vw" alt="">
       </div>
       <div class="container enquiry-inner">
         <div class="enquiry-copy">
@@ -646,7 +777,7 @@
     <!-- ============ FINAL CTA ============ -->
     <section class="final-cta" aria-labelledby="final-title">
       <div class="final-media">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1800&amp;q=65" srcset="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=900&amp;q=65 900w, https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1800&amp;q=65 1800w" sizes="100vw" alt="">
+        <img data-parallax="90" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1800&amp;q=65" srcset="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=900&amp;q=65 900w, https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1800&amp;q=65 1800w" sizes="100vw" alt="">
       </div>
       <div class="container final-inner">
         <h2 class="final-title reveal" id="final-title">Ready to Explore <em>the World?</em></h2>
