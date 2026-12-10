@@ -27,10 +27,15 @@ const localize = (p, s) => {
   const depth = p.split("/").length - 1;
   return s.replace(LINK_ATTR, `$1${depth ? "../".repeat(depth) : "./"}`);
 };
+// Cache-busting: tag CSS/JS links with a hash of the file, so browsers never mix a new page with old cached assets
+const ASSET_VERSION = Object.fromEntries(["css/styles.css", "js/main.js", "js/config.js"].map((f) => [
+  f, require("crypto").createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8),
+]));
+const versionAssets = (s) => s.replace(/(css\/styles\.css|js\/main\.js|js\/config\.js)(\?v=\w+)?"/g, (m, f) => `${f}?v=${ASSET_VERSION[f]}"`);
 const write = (p, s) => {
   const full = path.join(ROOT, p);
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, localize(p, s));
+  fs.writeFileSync(full, p.endsWith(".html") ? versionAssets(localize(p, s)) : localize(p, s));
   console.log("  wrote", p);
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
