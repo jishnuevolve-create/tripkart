@@ -31,6 +31,10 @@ Open http://localhost:8080. The local server also handles the enquiry form and s
 3. Every enquiry is also appended to `data/enquiries.csv` (blocked from public access by `.htaccess`), so no lead is lost if email delivery fails.
 4. Submit a test enquiry and confirm the email arrives.
 
+## GitHub Pages
+
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to the `gh-pages` branch (served at https://jishnuevolve-create.github.io/tripkart/). GitHub Pages cannot run PHP, so on github.io the form sends enquiries through FormSubmit to info@flytripcart.com. The first enquiry triggers a one-time activation email to that inbox, and enquiries are only delivered after the link in it is clicked.
+
 ## Before launch
 
 - Confirm that +91 9207 744114 is on WhatsApp (set in `js/config.js`).

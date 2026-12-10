@@ -11,9 +11,12 @@ window.TRIPCART = {
   email: "info@flytripcart.com",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Emerald+Mall+Mavoor+Road+Kozhikode+Kerala+673004",
 
-  // Enquiry form endpoint. Works with the included api/enquiry.php on PHP hosting,
-  // and with `node server.js` locally. Point it at any service that accepts a form POST.
-  formEndpoint: "/api/enquiry.php",
+  // Enquiry form endpoint.
+  // Empty = use the form's own action (api/enquiry.php), for PHP hosting and `node server.js`.
+  // GitHub Pages cannot run PHP, so there the form posts to FormSubmit, which emails the
+  // enquiry to the address below. The first submission sends a one-time activation email
+  // to that inbox: click the link in it, or enquiries will not be delivered.
+  formEndpoint: /\.github\.io$/.test(location.hostname) ? "https://formsubmit.co/ajax/info@flytripcart.com" : "",
 
   social: {
     instagram: "https://instagram.com/flytripcart",

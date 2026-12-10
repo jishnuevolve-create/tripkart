@@ -16,10 +16,21 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://flytripcart.com";
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+// The site must work at a domain root (flytripcart.com) and under a sub-path (GitHub Pages /tripkart/).
+// Source HTML uses root-absolute links ("/css/…"); on output they become relative to each page's depth.
+// 404.html can be served at any depth, so it gets absolute links using SITE_BASE (default "/").
+const BASE = (process.env.SITE_BASE || "/").replace(/\/?$/, "/");
+const LINK_ATTR = /(\s(?:href|src|action)=")\/(?!\/)/g;
+const localize = (p, s) => {
+  if (!p.endsWith(".html")) return s;
+  if (p === "404.html") return s.replace(LINK_ATTR, `$1${BASE}`);
+  const depth = p.split("/").length - 1;
+  return s.replace(LINK_ATTR, `$1${depth ? "../".repeat(depth) : "./"}`);
+};
 const write = (p, s) => {
   const full = path.join(ROOT, p);
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, s);
+  fs.writeFileSync(full, localize(p, s));
   console.log("  wrote", p);
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -56,7 +67,8 @@ function inject(html, name, content) {
   return html.replace(re, `$1\n${content}\n$2`);
 }
 
-let index = read("index.html");
+// index.html is stored with "./" links (see localize); turn them back into root-absolute ones
+let index = read("index.html").replace(/(\s(?:href|src|action)=")\.\//g, "$1/");
 index = inject(index, "packages", packages.map((p) => card(p)).join("\n"));
 index = inject(index, "destlist", packages.map((p) => `                <option value="${esc(p.region === p.name ? p.name : p.name.replace(/ (Escape|Wonders|Getaway|Experience|Discovery|Exploration|Road Trip|Heritage|Backwaters)$/, ""))}">`).join("\n"));
 write("index.html", index);

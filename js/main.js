@@ -265,19 +265,34 @@
 
       const data = new FormData(form);
       data.append("page", location.pathname);
+      const endpoint = C.formEndpoint || form.getAttribute("action");
+      const isFormSubmit = /formsubmit\.co/.test(endpoint);
+      if (isFormSubmit) {
+        // Spam trap filled → pretend success without sending
+        if (data.get("company_website")) {
+          form.hidden = true;
+          if (success) success.hidden = false;
+          return;
+        }
+        data.delete("company_website");
+        data.append("_subject", `New trip enquiry: ${data.get("destination")} – ${data.get("name")}`);
+        data.append("_template", "table");
+        data.append("_captcha", "false");
+        data.append("_replyto", data.get("email"));
+      }
       btn.classList.add("is-loading");
       btn.setAttribute("aria-busy", "true");
       $(".btn-label", btn).textContent = "Sending your request…";
 
       try {
-        const res = await fetch(C.formEndpoint || form.action, {
+        const res = await fetch(endpoint, {
           method: "POST",
           headers: { Accept: "application/json" },
           body: new URLSearchParams(data),
         });
         let body = {};
         try { body = await res.json(); } catch (_) {}
-        if (!res.ok || body.ok === false) {
+        if (!res.ok || body.ok === false || body.success === false || body.success === "false") {
           if (body.errors) {
             Object.entries(body.errors).forEach(([k, v]) => {
               const el = form.elements[k];
