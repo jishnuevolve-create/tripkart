@@ -75,7 +75,7 @@ index = inject(index, "destlist", packages.map((p) => `                <option v
 const intl = packages.filter((p) => p.categories.includes("international"));
 const dom = packages.filter((p) => p.categories.includes("domestic"));
 const feat = packages.find((p) => p.slug === "greece-exploration") || packages[0];
-const megaLink = (p) => `                    <li><a href="/packages/${p.slug}/"><img src="${img(p.image, 120, 120)}" alt="" width="44" height="44" loading="lazy"><span><strong>${esc(p.name)}</strong><small>${esc(p.region)}</small></span></a></li>`;
+const megaLink = (p) => `                    <li><a href="/packages/${p.slug}/"><img data-src="${img(p.image, 120, 120)}" alt="" width="44" height="44"><span><strong>${esc(p.name)}</strong><small>${esc(p.region)}</small></span></a></li>`;
 const megaHtml = `                  <div class="mega-col">
                     <p class="mega-title">International</p>
                     <ul>
@@ -90,7 +90,7 @@ ${dom.map(megaLink).join("\n")}
                     <a class="mega-all" href="/packages/">View all packages ${icon("arrow")}</a>
                   </div>
                   <a class="mega-feature" href="/packages/${feat.slug}/">
-                    <img src="${img(feat.image, 640)}" alt="${esc(feat.imageAlt)}" loading="lazy">
+                    <img data-src="${img(feat.image, 640)}" alt="${esc(feat.imageAlt)}">
                     <span class="mega-feature-body"><span class="bp-label">Featured</span><strong>${esc(feat.name)}</strong><span>${esc(feat.tagline)}</span></span>
                   </a>`;
 index = inject(index, "megamenu", megaHtml);
@@ -107,7 +107,7 @@ const sprite = pick(/<svg width="0" height="0"[\s\S]*?<\/defs>\s*<\/svg>/, "icon
 const header = toRoot(pick(/<header class="site-header"[\s\S]*?<\/header>/, "header"));
 const footer = toRoot(pick(/<footer class="site-footer"[\s\S]*?<\/footer>/, "footer"));
 const waFloat = pick(/<a class="wa-float"[\s\S]*?<\/a>/, "WhatsApp button");
-const fontsLink = pick(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis[^>]+>/, "fonts");
+const fontsLink = pick(/<link rel="preload" href="\/assets\/fonts\/cormorant-garamond[\s\S]*?<\/script>/, "font preloads");
 
 function page({ title, description, canonical, ogImage, body, jsonld, noindex }) {
   return `<!DOCTYPE html>
@@ -128,8 +128,6 @@ function page({ title, description, canonical, ogImage, body, jsonld, noindex })
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   ${fontsLink}
   <link rel="stylesheet" href="/css/styles.css">
   ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
@@ -295,7 +293,7 @@ write(
       <h2>WhatsApp, phone and email</h2>
       <p>If you contact us on WhatsApp, by phone or by email, your messages are handled under the terms of those services as well as this policy.</p>
       <h2>Third-party content</h2>
-      <p>This website loads fonts from Google Fonts, a map from Google Maps and photographs from Unsplash. These services may receive technical information such as your IP address when the page loads.</p>
+      <p>This website loads a map from Google Maps and photographs from Unsplash. These services may receive technical information such as your IP address when the page loads.</p>
       <h2>Your choices</h2>
       <p>To access, correct or delete the information you've shared with us, email <a href="mailto:info@flytripcart.com">info@flytripcart.com</a> or call <a href="tel:+919207744114">+91 9207 744114</a>.</p>
       <h2>Contact</h2>

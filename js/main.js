@@ -2,6 +2,18 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
+  // Transitions are off during first paint (see .is-loading) so nothing animates from its initial state
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("is-loading")));
+
+  // Images that should not compete with the first screen: load them on demand or once the page is idle
+  const loadDeferred = (imgs) => imgs.forEach((img) => {
+    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute("data-srcset"); }
+    if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+  });
+  const whenIdle = (fn) => {
+    const run = () => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
+    document.readyState === "complete" ? run() : window.addEventListener("load", run, { once: true });
+  };
 
   const C = window.TRIPCART || {};
   const $ = (s, r = document) => r.querySelector(s);
@@ -43,6 +55,10 @@
   const desktopNav = window.matchMedia("(min-width: 1041px)");
   if (mega) {
     const trigger = $(".mega-trigger", mega);
+    const megaImgs = $$("img[data-src]", mega);
+    const loadMega = () => loadDeferred(megaImgs);
+    ["pointerenter", "focusin", "touchstart"].forEach((ev) => mega.addEventListener(ev, loadMega, { once: true, passive: true }));
+    whenIdle(loadMega);
     let closeT;
     const setMega = (open) => {
       clearTimeout(closeT);
@@ -205,8 +221,17 @@
         bp.classList.remove("is-swapping");
       }, 320);
     };
+    const slideImg = (s) => $("img", s);
+    const ready = (s) => { const im = slideImg(s); return !im.dataset.src && im.complete && im.naturalWidth > 0; };
+    whenIdle(() => loadDeferred(slides.slice(1).map(slideImg)));
     const go = (i) => {
       if (i === idx) return;
+      const target = slides[(i + slides.length) % slides.length];
+      if (!ready(target)) {
+        loadDeferred([slideImg(target)]);
+        slideImg(target).addEventListener("load", () => go(i), { once: true });
+        return;
+      }
       slides[idx].classList.remove("is-active");
       dots[idx].setAttribute("aria-selected", "false");
       dots[idx].style.setProperty("--fill", "0%");
@@ -233,7 +258,11 @@
         if (!paused && window.scrollY < innerHeight) {
           const t = (now - start) / DUR;
           dots[idx].style.setProperty("--fill", `${Math.min(t, 1) * 100}%`);
-          if (t >= 1) go(idx + 1);
+          if (t >= 1) {
+            const next = slides[(idx + 1) % slides.length];
+            if (ready(next)) go(idx + 1);
+            else { loadDeferred([slideImg(next)]); start = now - DUR * 0.85; }
+          }
         }
         requestAnimationFrame(tick);
       };
