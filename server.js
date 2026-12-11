@@ -33,8 +33,8 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 
-const REQUIRED = ["name", "phone", "email", "destination", "travel_type", "travellers"];
-const TRAVEL_TYPES = ["Family Holiday", "Honeymoon", "International Tour", "Domestic Tour", "Group Travel", "Other"];
+const REQUIRED = ["name", "phone", "email", "travel_type"];
+const TRAVEL_TYPES = ["Flights & tickets", "Holiday or private trip", "Hotels & resorts", "Visa, passport & attestation", "Corporate travel & conferences", "Hajj & Umrah", "Medical travel", "Something else"];
 
 function json(res, status, body) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
@@ -56,6 +56,7 @@ function handleEnquiry(req, res) {
     if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) errors.email = "Invalid email";
     if (f.phone && f.phone.replace(/\D/g, "").length < 7) errors.phone = "Invalid phone";
     if (f.travel_type && !TRAVEL_TYPES.includes(f.travel_type)) errors.travel_type = "Invalid option";
+    if (f.travellers && !(Number(f.travellers) >= 1)) errors.travellers = "Invalid number";
     if (Object.keys(errors).length) return json(res, 422, { ok: false, errors });
     fs.mkdirSync(DATA_DIR, { recursive: true });
     const record = { received_at: new Date().toISOString(), ...f };

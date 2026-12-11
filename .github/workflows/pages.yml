@@ -29,7 +29,7 @@ jobs:
       - name: Collect public files
         run: |
           mkdir _site
-          cp -r index.html 404.html css js assets packages privacy-policy terms sitemap.xml robots.txt _site/
+          cp -r index.html 404.html css js assets privacy-policy terms sitemap.xml robots.txt _site/
           touch _site/.nojekyll
 
       - name: Publish to gh-pages branch

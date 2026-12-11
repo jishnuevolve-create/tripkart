@@ -2,7 +2,7 @@
 /**
  * Tripcart enquiry handler (PHP 7.4+ / standard shared hosting).
  *
- * 1. Validates the trip request.
+ * 1. Validates the call-back request.
  * 2. Saves every enquiry to a CSV outside public view (../data/enquiries.csv, blocked by .htaccess)
  *    so no lead is lost even if email delivery fails.
  * 3. Emails the enquiry to TO_EMAIL.
@@ -13,7 +13,8 @@
 
 const TO_EMAIL   = 'info@flytripcart.com';
 const FROM_EMAIL = 'no-reply@flytripcart.com';
-const ALLOWED_TYPES = ['Family Holiday', 'Honeymoon', 'International Tour', 'Domestic Tour', 'Group Travel', 'Other'];
+const ALLOWED_TYPES = ['Flights & tickets', 'Holiday or private trip', 'Hotels & resorts', 'Visa, passport & attestation', 'Corporate travel & conferences', 'Hajj & Umrah', 'Medical travel', 'Something else'];
+const CONTACT_PREFS = ['Call', 'WhatsApp', 'Email'];
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -58,9 +59,10 @@ $data = [
     'phone'       => field('phone', 25),
     'email'       => field('email', 120),
     'destination' => field('destination', 100),
-    'travel_type' => field('travel_type', 40),
+    'travel_type' => field('travel_type', 60),
     'travel_date' => field('travel_date', 10),
     'travellers'  => field('travellers', 4),
+    'contact_pref'=> field('contact_pref', 10),
     'message'     => mb_substr(trim((string) ($_POST['message'] ?? '')), 0, 1500),
     'page'        => field('page', 200),
 ];
@@ -69,9 +71,9 @@ $errors = [];
 if (mb_strlen($data['name']) < 2) $errors['name'] = 'Please enter your full name.';
 if (strlen(preg_replace('/\D/', '', $data['phone'])) < 7 || !preg_match('/^[0-9+()\-\s]+$/', $data['phone'])) $errors['phone'] = 'Please enter a valid phone number.';
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please enter a valid email address.';
-if ($data['destination'] === '') $errors['destination'] = "Tell us where you'd like to go.";
-if (!in_array($data['travel_type'], ALLOWED_TYPES, true)) $errors['travel_type'] = 'Please choose a travel type.';
-if (!ctype_digit($data['travellers']) || (int) $data['travellers'] < 1) $errors['travellers'] = 'Enter the number of travellers.';
+if (!in_array($data['travel_type'], ALLOWED_TYPES, true)) $errors['travel_type'] = 'Please choose how we can help.';
+if (!in_array($data['contact_pref'], CONTACT_PREFS, true)) $data['contact_pref'] = 'Call';
+if ($data['travellers'] !== '' && (!ctype_digit($data['travellers']) || (int) $data['travellers'] < 1)) $errors['travellers'] = 'Enter the number of travellers.';
 if ($data['travel_date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['travel_date'])) $errors['travel_date'] = 'Please choose a valid date.';
 
 if ($errors) {
@@ -96,19 +98,20 @@ if ($fh = @fopen($csv, 'a')) {
 }
 
 // 2) Email
-$subject = 'New trip enquiry: ' . $data['destination'] . ' – ' . $data['name'];
+$subject = 'Call-back request: ' . $data['travel_type'] . ' – ' . $data['name'];
 $lines = [
-    'New enquiry from flytripcart.com',
+    'New call-back request from flytripcart.com',
     '',
     'Name:          ' . $data['name'],
     'Phone:         ' . $data['phone'],
     'Email:         ' . $data['email'],
-    'Destination:   ' . $data['destination'],
-    'Travel type:   ' . $data['travel_type'],
+    'Request:       ' . $data['travel_type'],
+    'Destination:   ' . ($data['destination'] ?: 'Not specified'),
+    'Contact by:    ' . $data['contact_pref'],
     'Travel date:   ' . ($data['travel_date'] ?: 'Not specified'),
-    'Travellers:    ' . $data['travellers'],
+    'Travellers:    ' . ($data['travellers'] ?: 'Not specified'),
     '',
-    'Additional requirements:',
+    'Notes:',
     $data['message'] ?: '—',
     '',
     'WhatsApp: https://wa.me/' . preg_replace('/\D/', '', $data['phone']),

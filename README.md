@@ -1,6 +1,6 @@
-# Tripcart website redesign
+# Tripcart website
 
-A static, dependency-free site for flytripcart.com: plain HTML, CSS and JS, a small Node build script, and a PHP enquiry handler.
+Positioned as a private travel desk for business owners, executives and their families (no fixed packages: every journey is built on request). A static, dependency-free site for flytripcart.com: plain HTML, CSS and JS, a small Node build script, and a PHP enquiry handler.
 
 ## Preview locally
 
@@ -13,16 +13,14 @@ Open http://localhost:8080. The local server also handles the enquiry form and s
 
 | What | Where |
 |---|---|
-| Phone, WhatsApp, email, socials, form endpoint, testimonials | `js/config.js` |
-| Holiday packages (name, image, tagline, categories, optional duration/price/inclusions) | `data/packages.json`, then run `node scripts/build.js` |
+| Phones, WhatsApp, email, Google listing link, socials, form endpoint | `js/config.js` |
+| Google rating, review count and quoted reviews | the "STANDARDS + GOOGLE" block in `index.html` (keep them in step with the live Google listing) |
 | Homepage sections, header, footer | `index.html` (sub-pages reuse its header and footer, so run the build after editing) |
 | Colours, fonts, spacing | design tokens at the top of `css/styles.css` |
 
-`node scripts/build.js` regenerates the package cards on the homepage, `/packages/`, each `/packages/<slug>/` page, `/privacy-policy/`, `/terms/`, `404.html`, `sitemap.xml` and `robots.txt`.
+`node scripts/build.js` regenerates `/privacy-policy/`, `/terms/`, `404.html`, `sitemap.xml` and `robots.txt`, and adds cache-busting version tags to the CSS/JS links.
 
-**Testimonials:** add only genuine reviews to `testimonials` in `js/config.js`. The carousel appears automatically. While the list is empty, the section invites travellers to share feedback instead.
-
-**Package details:** leave `duration`, `price` and `inclusions` as `null` until verified. The site then shows "Tailored to your dates".
+**Structure for the planned React move:** each homepage section is a self-contained `<section>` with its own CSS block and JS block in `main.js`, so each maps to one component.
 
 ## Deploy (cPanel or any PHP host)
 
@@ -37,6 +35,6 @@ Every push to `main` runs `.github/workflows/pages.yml`, which builds the site a
 
 ## Before launch
 
-- Confirm that +91 9207 744114 is on WhatsApp (set in `js/config.js`).
+- Confirm WhatsApp is +91 92077 44115 (from the Google listing and Instagram; set in `js/config.js`).
 - Add Facebook or other social links to `js/config.js` and the footer if they exist.
 - The photos are hot-linked from Unsplash (free licence) and served as WebP/AVIF automatically. Replace them with Tripcart's own photos where you have them.

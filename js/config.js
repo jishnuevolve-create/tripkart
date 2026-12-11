@@ -1,15 +1,19 @@
 /**
- * Tripcart site configuration — edit business details here.
- * Anything you cannot verify should stay empty: the site hides it automatically.
+ * Tripcart site configuration: edit business details here.
+ * Sources: Tripcart brochure and Google Business Profile (checked December 2026).
  */
 window.TRIPCART = {
-  phone: "+91 9207 744114",
+  // Main mobile (brochure + Google listing)
+  phone: "+91 92077 44114",
   phoneHref: "+919207744114",
-  // WhatsApp number in international format, digits only.
-  // NOTE: please confirm this number is on WhatsApp Business before launch.
-  whatsapp: "919207744114",
+  // Office landline (brochure)
+  landline: "0495 460 5500",
+  landlineHref: "+914954605500",
+  // WhatsApp, international format, digits only (Instagram + Google: "Call/WhatsApp +91 92077 44115")
+  whatsapp: "919207744115",
   email: "info@flytripcart.com",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Emerald+Mall+Mavoor+Road+Kozhikode+Kerala+673004",
+  googleUrl: "https://share.google/wooS5B8pvxaRQ2YwZ",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tripcart+Emerald+Mall+Mavoor+Road+Kozhikode+673004",
 
   // Enquiry form endpoint.
   // Empty = use the form's own action (api/enquiry.php), for PHP hosting and `node server.js`.
@@ -20,17 +24,5 @@ window.TRIPCART = {
 
   social: {
     instagram: "https://instagram.com/flytripcart",
-    facebook: "",
-    youtube: "",
-    linkedin: "",
   },
-
-  /**
-   * Genuine customer reviews only. Add one object per review, e.g.
-   * { name: "Customer Name", trip: "Dubai family holiday", quote: "Their words…",
-   *   rating: 5, photo: "/assets/img/reviews/name.webp", source: "Google review" }
-   * rating, photo and source are optional. While this list is empty the section
-   * invites recent travellers to share their story instead.
-   */
-  testimonials: [],
 };
