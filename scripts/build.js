@@ -40,7 +40,43 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 /* ---------------- index.html: normalise and version ---------------- */
 // index.html is stored with "./" links (see localize); turn them back into root-absolute ones first
-const index = read("index.html").replace(/(\s(?:href|src|action)=")\.\//g, "$1/");
+let index = read("index.html").replace(/(\s(?:href|src|action)=")\.\//g, "$1/");
+
+/* ---------------- Google reviews (data/reviews.json) ---------------- */
+const inject = (html, name, content) => {
+  const re = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
+  if (!re.test(html)) throw new Error(`Missing ${name} markers in index.html`);
+  return html.replace(re, `$1\n${content}\n$2`);
+};
+const { rating, count, reviews } = JSON.parse(read("data/reviews.json"));
+const starRow = (n) => `<span class="stars" aria-label="${n} out of 5 stars">${Array.from({ length: 5 }, (_, i) => `<svg class="${i < n ? "" : "off"}" aria-hidden="true"><use href="#i-star"/></svg>`).join("")}</span>`;
+const initials = (name) => name.replace(/[^A-Za-z .]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+const reviewCard = (r, hidden) => `          <figure class="review-card"${hidden ? ' aria-hidden="true"' : ""}>
+            ${starRow(r.stars)}
+            <blockquote>“${esc(r.quote)}”</blockquote>
+            <figcaption><span class="review-avatar" aria-hidden="true">${initials(r.name)}</span><span><strong>${esc(r.name)}</strong><small>${esc(r.trip)} · Google review</small></span></figcaption>
+          </figure>`;
+const [featured, ...rest] = reviews;
+const half = Math.ceil(rest.length / 2);
+const row = (list, dir) => `      <div class="reviews-row" data-dir="${dir}">
+        <div class="reviews-track">
+${list.map((r) => reviewCard(r)).join("\n")}
+${list.map((r) => reviewCard(r, true)).join("\n")}
+        </div>
+      </div>`;
+index = inject(index, "reviews", `      <div class="container">
+        <figure class="review-feature reveal">
+          ${starRow(featured.stars)}
+          <blockquote>“${esc(featured.quote)}”</blockquote>
+          <figcaption><strong>${esc(featured.name)}</strong> · ${esc(featured.trip)} · Google review</figcaption>
+        </figure>
+      </div>
+      <div class="reviews-rows">
+${row(rest.slice(0, half), "left")}
+${row(rest.slice(half), "right")}
+      </div>
+      <div class="container reviews-foot"><a class="btn btn-ghost" data-google href="https://share.google/wooS5B8pvxaRQ2YwZ" target="_blank" rel="noopener"><span>Read all ${count} reviews on Google</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>`);
+index = index.replace(/Google rating · \d+ reviews/, `Google rating · ${count} reviews`).replace(/data-count="[\d.]+">[\d.]+</, `data-count="${rating}">${rating}<`);
 write("index.html", index);
 
 /* ---------------- shared chrome for sub-pages ---------------- */

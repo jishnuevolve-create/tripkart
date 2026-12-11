@@ -1,0 +1,19 @@
+{
+  "_note": "Genuine Google reviews of Tripcart (Google Business Profile, collected December 2026). Quotes are excerpts of each reviewer's own words; keep them unedited apart from shortening. Run `node scripts/build.js` after editing.",
+  "rating": "4.9",
+  "count": 16,
+  "reviews": [
+    { "name": "Fathima Nashra", "trip": "Europe", "stars": 5, "quote": "Mr Ashraf has been arranging our travels for a while now and has become our go-to person whenever we're planning a trip. He really listens to what we want and takes the time to tailor the plans around our requirements." },
+    { "name": "Nikhil Kannan", "trip": "Family & friends, since 2022", "stars": 5, "quote": "Tripcart has been our go-to for planning international and domestic journeys for my family, close friends, and me since March 2022, and they've never missed the mark. No request is too big, no detail too small." },
+    { "name": "Fathimathul Jannah", "trip": "Malaysia, 4 days", "stars": 5, "quote": "Everything was perfectly planned and organized, allowing us to simply follow the well-prepared itinerary without any hassles, stress, or unnecessary hurries." },
+    { "name": "Nadha Naseem", "trip": "Doha to Calicut", "stars": 5, "quote": "Mr Farshad from Tripcart helped me immensely, going above and beyond to find me a ticket at the best possible price, even working day and night to assist me." },
+    { "name": "Nayeef Rasheed", "trip": "Vietnam, family", "stars": 5, "quote": "Everything was well organized and we were able to enjoy the trip without having to worry about the arrangements." },
+    { "name": "SS Associates Accounts & Tax Affairs", "trip": "Business client", "stars": 5, "quote": "Their round-the-clock availability, warm hospitality, and flawless planning make every trip completely stress-free." },
+    { "name": "Firos Sadarul", "trip": "Poland", "stars": 5, "quote": "They are a dependable, customer-first team that offers genuine peace of mind while traveling." },
+    { "name": "M. Ilyas", "trip": "Azerbaijan", "stars": 5, "quote": "Mr. Ashraf and his team were incredibly helpful, guiding us with flexibility and ensuring everything was tailored to our comfort." },
+    { "name": "Neethumol K C", "trip": "Ticketing", "stars": 4, "quote": "Having worked with several vendors over the years, I can confidently say Tripcart stands out for their professionalism and exceptional service." },
+    { "name": "Moosa Aiman", "trip": "Google Local Guide", "stars": 5, "quote": "One of the best travel service companies out there. Always available and very warm." },
+    { "name": "Shimal Jasmin", "trip": "Holiday", "stars": 5, "quote": "Very helpful in understanding my needs and crafting a perfect itinerary for my vacation." },
+    { "name": "Fathima Nadha K", "trip": "Delhi, Agra & Kashmir", "stars": 5, "quote": "Our 11 day trip to Kashmir with Tripcart was just awesome." }
+  ]
+}
