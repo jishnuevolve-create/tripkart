@@ -17,10 +17,10 @@ window.TRIPCART = {
 
   // Enquiry form endpoint.
   // Empty = use the form's own action (api/enquiry.php), for PHP hosting and `node server.js`.
-  // GitHub Pages cannot run PHP, so there the form posts to FormSubmit, which emails the
+  // GitHub Pages and Vercel (static hosting) cannot run PHP, so there the form posts to FormSubmit, which emails the
   // enquiry to the address below. The first submission sends a one-time activation email
   // to that inbox: click the link in it, or enquiries will not be delivered.
-  formEndpoint: /\.github\.io$/.test(location.hostname) ? "https://formsubmit.co/ajax/info@flytripcart.com" : "",
+  formEndpoint: /\.(github\.io|vercel\.app)$/.test(location.hostname) ? "https://formsubmit.co/ajax/info@flytripcart.com" : "",
 
   social: {
     instagram: "https://instagram.com/flytripcart",
