@@ -34,7 +34,7 @@ const TYPES = {
 };
 
 const REQUIRED = ["name", "phone", "email", "travel_type"];
-const TRAVEL_TYPES = ["Flights & tickets", "Holiday or private trip", "Hotels & resorts", "Visa, passport & attestation", "Corporate travel & conferences", "Hajj & Umrah", "Medical travel", "Something else"];
+const TRAVEL_TYPES = ["Flights & tickets", "Holiday or private trip", "Hotels & resorts", "Visa, passport & attestation", "Corporate travel & conferences", "Hajj & Umrah", "Medical tourism", "Something else"];
 
 function json(res, status, body) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });

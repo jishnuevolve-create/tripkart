@@ -13,7 +13,7 @@
 
 const TO_EMAIL   = 'info@flytripcart.com';
 const FROM_EMAIL = 'no-reply@flytripcart.com';
-const ALLOWED_TYPES = ['Flights & tickets', 'Holiday or private trip', 'Hotels & resorts', 'Visa, passport & attestation', 'Corporate travel & conferences', 'Hajj & Umrah', 'Medical travel', 'Something else'];
+const ALLOWED_TYPES = ['Flights & tickets', 'Holiday or private trip', 'Hotels & resorts', 'Visa, passport & attestation', 'Corporate travel & conferences', 'Hajj & Umrah', 'Medical tourism', 'Something else'];
 const CONTACT_PREFS = ['Call', 'WhatsApp', 'Email'];
 
 header('Content-Type: application/json; charset=utf-8');
