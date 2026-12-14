@@ -26,7 +26,6 @@
   $$("[data-wa]").forEach((a) => (a.href = waLink(a.dataset.waText || "")));
   if (C.phoneHref) $$("[data-tel]").forEach((a) => (a.href = `tel:${C.phoneHref}`));
   if (C.phone) $$("[data-phone-text]").forEach((s) => (s.textContent = C.phone));
-  if (C.landlineHref) $$("[data-landline]").forEach((a) => { a.href = `tel:${C.landlineHref}`; a.textContent = C.landline; });
   if (C.googleUrl) $$("[data-google]").forEach((a) => (a.href = C.googleUrl));
   if (C.mapsUrl) $$("[data-maps]").forEach((a) => (a.href = C.mapsUrl));
   $$("[data-year]").forEach((s) => (s.textContent = new Date().getFullYear()));

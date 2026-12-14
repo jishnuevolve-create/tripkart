@@ -6,9 +6,6 @@ window.TRIPCART = {
   // Main mobile (brochure + Google listing)
   phone: "+91 92077 44114",
   phoneHref: "+919207744114",
-  // Office landline (brochure)
-  landline: "0495 460 5500",
-  landlineHref: "+914954605500",
   // WhatsApp, international format, digits only (Instagram + Google: "Call/WhatsApp +91 92077 44115")
   whatsapp: "919207744115",
   email: "info@flytripcart.com",
