@@ -101,7 +101,7 @@ function page({ title, description, canonical, body, noindex }) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${canonical}">`}
-  <meta name="theme-color" content="#0A0D12">
+  <meta name="theme-color" content="#131416">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   ${headAssets}
   <link rel="stylesheet" href="/css/styles.css">
@@ -191,7 +191,7 @@ write(
       <h1>This route isn't on our map</h1>
       <p>The page may have moved. Let's get you back on course.</p>
       <div class="final-actions">
-        <a class="btn btn-gold btn-lg" href="/">Back to home</a>
+        <a class="btn btn-primary btn-lg" href="/">Back to home</a>
         <a class="btn btn-ghost btn-lg" href="/#contact">Request a call</a>
       </div>
     </div></section>`,
