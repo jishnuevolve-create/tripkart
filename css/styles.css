@@ -189,10 +189,6 @@ body::after {
 .hero-meta-item strong { color: var(--ivory); font-weight: 600; }
 .hero-meta-item .icon { color: var(--accent); }
 a.hero-meta-item:hover { color: var(--ivory); }
-.hero-scroll { margin-left: auto; display: inline-flex; align-items: center; gap: .9rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; }
-.hero-scroll-line { position: relative; width: 56px; height: 1px; background: var(--line-d); overflow: hidden; }
-.hero-scroll-line::after { content: ""; position: absolute; inset: 0; background: var(--accent); animation: scrollLine 2.2s var(--ease-io) infinite; }
-@keyframes scrollLine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 
 /* Hero entrance (base state visible; animation supplies the start frame) */
 .hero-in { animation: heroIn 1.3s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 110ms + var(--intro-delay, 0ms) + 200ms); }
@@ -546,7 +542,6 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
   .hero-title { font-size: clamp(3.6rem, 19vw, 5.5rem); }
   .hero-ctas .btn { flex: 1 1 100%; }
   .hero-meta { gap: .6rem 1.4rem; font-size: .78rem; }
-  .hero-scroll { display: none; }
   .desk-row { grid-template-columns: 2.2rem 1fr 2.4rem; padding: 1.3rem 0; }
   .desk-no { padding-left: 0; }
   .stack-card { position: relative; top: 0; margin-bottom: 1.4rem; }
