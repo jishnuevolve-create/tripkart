@@ -315,6 +315,15 @@
     requestAnimationFrame(follow);
   }
 
+  // Send a form, giving up after 20 seconds so a slow or unreachable mail service
+  // shows the WhatsApp / call / email fallback instead of "Sending…" forever.
+  const postForm = (endpoint, data, ms = 20000) => {
+    const ctrl = "AbortController" in window ? new AbortController() : null;
+    const timer = ctrl && setTimeout(() => ctrl.abort(), ms);
+    return fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(data), signal: ctrl ? ctrl.signal : undefined })
+      .finally(() => timer && clearTimeout(timer));
+  };
+
   /* ---------- Enquiry form ---------- */
   const form = $("#enquiry-form");
   const success = $("[data-form-success]");
@@ -404,7 +413,7 @@
       btn.setAttribute("aria-busy", "true");
       label.textContent = "Sending…";
       try {
-        const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(data) });
+        const res = await postForm(endpoint, data);
         let body = {};
         try { body = await res.json(); } catch (_) {}
         if (!res.ok || body.ok === false || body.success === false || body.success === "false") {
@@ -499,7 +508,7 @@
       fbBtn.setAttribute("aria-busy", "true");
       fbLabel.textContent = "Sending…";
       try {
-        const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(data) });
+        const res = await postForm(endpoint, data);
         let body = {};
         try { body = await res.json(); } catch (_) {}
         if (!res.ok || body.ok === false || body.success === false || body.success === "false") {

@@ -375,7 +375,8 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
 .feedback .label { color: var(--accent-deep); }
 .feedback .section-title em { color: var(--accent-deep); }
 .feedback-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
-.feedback .section-intro { color: var(--muted); max-width: 30rem; }
+.feedback .section-intro { color: var(--muted); max-width: 30rem; justify-self: start; margin-left: 0; }
+.feedback .section-title { margin-bottom: 1.6rem; }
 .feedback-from { display: flex; align-items: center; gap: 1rem; margin-top: 2.4rem; }
 .feedback-from img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(207,20,28,.45); }
 .feedback-from strong { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; line-height: 1.1; }
