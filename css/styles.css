@@ -368,7 +368,6 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
 .founder-sign { margin-top: clamp(2.4rem, 4vw, 3.4rem); padding-top: 1.8rem; border-top: 1px solid var(--line-d); display: grid; gap: .5rem; max-width: 40rem; }
 .founder-sign-name { font-family: var(--font-display); font-style: italic; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; color: var(--accent); }
 .founder-sign-role { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,246,244,.6); }
-.founder-sign-role em { font-style: normal; color: var(--ivory); margin-left: .8rem; }
 
 /* ---------- Feedback (suggestions to the founder) ---------- */
 .feedback { background: var(--paper); color: var(--text); padding-block: var(--section); }
