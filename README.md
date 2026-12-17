@@ -28,10 +28,11 @@ Open http://localhost:8080. The local server also handles the enquiry form and s
 2. In `api/enquiry.php`, check `TO_EMAIL` and set `FROM_EMAIL` to a mailbox on the flytripcart.com domain.
 3. Every enquiry is also appended to `data/enquiries.csv` (blocked from public access by `.htaccess`), so no lead is lost if email delivery fails.
 4. Submit a test enquiry and confirm the email arrives.
+5. The suggestions form ("Tell Ashraf directly") posts to `api/feedback.php`, which emails ashraf@flytripcart.com and keeps a copy in `data/feedback.csv`. Send a test suggestion too.
 
 ## GitHub Pages
 
-Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to the `gh-pages` branch (served at https://jishnuevolve-create.github.io/tripkart/). GitHub Pages cannot run PHP, so on github.io the form sends enquiries through FormSubmit to info@flytripcart.com. The first enquiry triggers a one-time activation email to that inbox, and enquiries are only delivered after the link in it is clicked.
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to the `gh-pages` branch (served at https://jishnuevolve-create.github.io/tripkart/). GitHub Pages cannot run PHP, so on github.io the form sends enquiries through FormSubmit to info@flytripcart.com. The first enquiry triggers a one-time activation email to that inbox, and enquiries are only delivered after the link in it is clicked. The suggestions form works the same way but sends to ashraf@flytripcart.com, so that inbox gets its own one-time activation email to click.
 
 ## Before launch
 

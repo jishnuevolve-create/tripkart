@@ -19,7 +19,7 @@
   <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js", "is-loading");try{if(sessionStorage.getItem("tc-intro"))document.documentElement.classList.add("intro-seen")}catch(e){}</script>
-  <link rel="stylesheet" href="./css/styles.css?v=45bd0c1a">
+  <link rel="stylesheet" href="./css/styles.css?v=a510fa26">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,8 +45,8 @@
     "sameAs": ["https://instagram.com/flytripcart"]
   }
   </script>
-  <script src="./js/config.js?v=64d5b2ad" defer></script>
-  <script src="./js/main.js?v=06b7961a" defer></script>
+  <script src="./js/config.js?v=89b21534" defer></script>
+  <script src="./js/main.js?v=91015079" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -322,6 +322,68 @@
           <div class="founder-sign reveal">
             <span class="founder-sign-name">Ashraf Muhammed</span>
             <span class="founder-sign-role">Founder · Tripcart <em>Plan. Book. Go.</em></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK (suggestions to the founder) -->
+    <section class="feedback" id="feedback" aria-labelledby="feedback-title">
+      <div class="container feedback-grid">
+        <div class="feedback-copy">
+          <p class="label">Your suggestions</p>
+          <h2 class="section-title" id="feedback-title" data-split>Tell Ashraf <em>directly.</em></h2>
+          <p class="section-intro reveal">Every suggestion you share here goes straight to our founder's inbox and is read personally. Praise, a problem or an idea, it all helps us look after you better.</p>
+          <div class="feedback-from reveal">
+            <img src="./assets/img/founder-ashraf-muhammed.webp" alt="" width="853" height="1280" loading="lazy" decoding="async">
+            <span><strong>Ashraf Muhammed</strong><small>Founder · reads every note</small></span>
+          </div>
+          <p class="feedback-alt reveal">Prefer email? Write to <a href="mailto:ashraf@flytripcart.com">ashraf@flytripcart.com</a></p>
+        </div>
+
+        <div class="feedback-card reveal">
+          <form class="feedback-form" id="feedback-form" action="./api/feedback.php" method="post" novalidate>
+            <fieldset class="field field-wide">
+              <legend>What is it about?</legend>
+              <div class="pref-opts">
+                <label><input type="radio" name="topic" value="Suggestion" checked><span>Suggestion</span></label>
+                <label><input type="radio" name="topic" value="Compliment"><span>Compliment</span></label>
+                <label><input type="radio" name="topic" value="Something to improve"><span>Something to improve</span></label>
+                <label><input type="radio" name="topic" value="Other"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <div class="field field-wide">
+              <label for="fb-message">Your suggestion</label>
+              <textarea id="fb-message" name="message" rows="5" required maxlength="2000" placeholder="What could we do better, or what should we keep doing?"></textarea>
+              <span class="field-error" id="fb-e-message" aria-live="polite"></span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fb-name">Name <span class="opt">optional</span></label>
+                <input id="fb-name" name="name" type="text" autocomplete="name" maxlength="80">
+                <span class="field-error" id="fb-e-name" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="fb-contact">Phone or email <span class="opt">for a reply</span></label>
+                <input id="fb-contact" name="contact" type="text" autocomplete="email" maxlength="120">
+                <span class="field-error" id="fb-e-contact" aria-live="polite"></span>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="fb-company">Company website</label>
+                <input id="fb-company" name="company_website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-primary btn-lg btn-block" type="submit" data-fb-submit><span class="btn-label">Send to Ashraf</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="form-status" data-fb-status role="status" aria-live="polite"></p>
+              <p class="form-note">Sent privately to ashraf@flytripcart.com. Leave your name and a phone or email only if you'd like a reply. <a href="./privacy-policy/">Privacy policy</a></p>
+            </div>
+          </form>
+          <div class="form-success" data-fb-success hidden tabindex="-1">
+            <span class="success-mark" aria-hidden="true"></span>
+            <h3>Thank you.</h3>
+            <p>Your note is on its way to Ashraf.</p>
+            <div class="success-actions"><button class="btn btn-ghost" type="button" data-fb-reset>Share another suggestion</button></div>
           </div>
         </div>
       </div>
@@ -636,6 +698,7 @@
           <li><a data-wa data-wa-text="Hello Tripcart, I'd like to speak to the travel desk." href="https://wa.me/919207744115" target="_blank" rel="noopener">WhatsApp +91 92077 44115</a></li>
           <li><a href="mailto:info@flytripcart.com">info@flytripcart.com</a></li>
           <li><a href="mailto:go@flytripcart.com">go@flytripcart.com</a></li>
+          <li><a href="#feedback">Share a suggestion</a></li>
         </ul>
       </div>
       <div>

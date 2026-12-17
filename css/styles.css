@@ -370,6 +370,23 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
 .founder-sign-role { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,246,244,.6); }
 .founder-sign-role em { font-style: normal; color: var(--ivory); margin-left: .8rem; }
 
+/* ---------- Feedback (suggestions to the founder) ---------- */
+.feedback { background: var(--paper); color: var(--text); padding-block: var(--section); }
+.feedback .label { color: var(--accent-deep); }
+.feedback .section-title em { color: var(--accent-deep); }
+.feedback-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+.feedback .section-intro { color: var(--muted); max-width: 30rem; }
+.feedback-from { display: flex; align-items: center; gap: 1rem; margin-top: 2.4rem; }
+.feedback-from img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(207,20,28,.45); }
+.feedback-from strong { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; line-height: 1.1; }
+.feedback-from small { display: block; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.feedback-alt { margin-top: 1.8rem; font-size: .92rem; color: var(--muted); }
+.feedback-alt a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.feedback-card { background: var(--ink); color: var(--ivory); border-radius: 6px; padding: clamp(1.6rem, 3.5vw, 3rem); box-shadow: 0 50px 90px -40px rgba(19,20,22,.55); }
+.feedback-form { display: grid; gap: 1.6rem; }
+.feedback-form fieldset { border: 0; padding: 0; margin: 0; }
+.feedback-form .form-foot { margin-top: .6rem; }
+
 /* ---------- Reviews ---------- */
 .reviews { background: var(--ink); padding-block: var(--section); overflow: hidden; }
 .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
@@ -436,12 +453,12 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
 .field select option { background: var(--ink-2); color: var(--ivory); }
 .field textarea { resize: vertical; min-height: 5rem; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--accent); }
-.field.has-error input, .field.has-error select { border-bottom-color: #ff8a80; }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-bottom-color: #ff8a80; }
 .field-error { min-height: 1em; font-size: .78rem; color: #ff9d94; }
 .pref { border: 0; padding: 0; margin: 0; }
 .pref-opts { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .5rem; }
-.pref-opts label { cursor: pointer; }
-.pref-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.pref-opts label { position: relative; cursor: pointer; }
+.pref-opts input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .pref-opts span { display: inline-block; padding: .45rem .95rem; border: 1px solid rgba(246,246,244,.22); border-radius: 999px; font-size: .82rem; transition: background .3s, color .3s, border-color .3s; }
 .pref-opts input:checked + span { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
 .pref-opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -559,6 +576,7 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
   .standard:nth-child(n+3) { border-top: 1px solid var(--line-l); }
   .reviews-head { flex-direction: column; align-items: flex-start; gap: 2rem; }
   .founder-grid { grid-template-columns: 1fr; }
+  .feedback-grid { grid-template-columns: 1fr; }
   .founder-portrait { position: relative; top: 0; max-width: 26rem; margin-right: 1.4rem; }
   .office-grid, .contact-grid { grid-template-columns: 1fr; }
   .office-map { height: 380px; }

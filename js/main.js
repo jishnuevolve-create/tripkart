@@ -437,4 +437,99 @@
       $("#f-name").focus();
     });
   }
+
+  /* ---------- Suggestions form (to the founder) ---------- */
+  const fb = $("#feedback-form");
+  if (fb) {
+    const fbSuccess = $("[data-fb-success]");
+    const fbStatus = $("[data-fb-status]", fb);
+    const fbBtn = $("[data-fb-submit]", fb);
+    const fbLabel = $(".btn-label", fbBtn);
+    const fbRules = {
+      message: (v) => (v.trim().length >= 10 ? "" : "Please write at least a sentence (10 characters)."),
+      contact: (v) => {
+        const t = v.trim();
+        if (!t) return "";
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t);
+        const isPhone = /^[0-9+()\-\s]+$/.test(t) && t.replace(/\D/g, "").length >= 7;
+        return isEmail || isPhone ? "" : "Enter a valid phone number or email, or leave it blank.";
+      },
+    };
+    const fbSetError = (input, msg) => {
+      const field = input.closest(".field");
+      const err = field && field.querySelector(".field-error");
+      field && field.classList.toggle("has-error", !!msg);
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (err) { err.textContent = msg; input.setAttribute("aria-describedby", err.id); }
+    };
+    const fbValidate = (input) => {
+      const rule = fbRules[input.name];
+      if (!rule) return true;
+      const msg = rule(input.value);
+      fbSetError(input, msg);
+      return !msg;
+    };
+    $$("input, textarea", fb).forEach((el) => {
+      el.addEventListener("blur", () => el.value && fbValidate(el));
+      el.addEventListener("input", () => el.closest(".has-error") && fbValidate(el));
+    });
+
+    fb.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      fbStatus.className = "form-status";
+      fbStatus.textContent = "";
+      const inputs = $$("input, textarea", fb).filter((el) => fbRules[el.name]);
+      const firstBad = inputs.find((el) => !fbValidate(el));
+      inputs.forEach(fbValidate);
+      if (firstBad) { firstBad.focus(); fbStatus.textContent = "Please check the highlighted fields."; return; }
+
+      const data = new FormData(fb);
+      data.append("page", location.pathname);
+      const endpoint = C.feedbackEndpoint || fb.getAttribute("action");
+      if (/formsubmit\.co/.test(endpoint)) {
+        if (data.get("company_website")) { fb.hidden = true; fbSuccess && (fbSuccess.hidden = false); return; }
+        data.delete("company_website");
+        data.append("_subject", `Website suggestion: ${data.get("topic")}${data.get("name") ? " – " + data.get("name") : ""}`);
+        data.append("_template", "table");
+        data.append("_captcha", "false");
+        const contact = String(data.get("contact") || "").trim();
+        if (/@/.test(contact)) data.append("_replyto", contact);
+      }
+      fbBtn.classList.add("is-loading");
+      fbBtn.setAttribute("aria-busy", "true");
+      fbLabel.textContent = "Sending…";
+      try {
+        const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(data) });
+        let body = {};
+        try { body = await res.json(); } catch (_) {}
+        if (!res.ok || body.ok === false || body.success === false || body.success === "false") {
+          if (body.errors) Object.entries(body.errors).forEach(([k, v]) => {
+            const el = fb.elements[k];
+            el && el.setAttribute && fbSetError(el, typeof v === "string" && v !== "Required" ? v : "Please check this field.");
+          });
+          throw new Error("Request failed");
+        }
+        fb.hidden = true;
+        if (fbSuccess) { fbSuccess.hidden = false; fbSuccess.focus(); }
+      } catch (err) {
+        const mail = C.feedbackEmail || "ashraf@flytripcart.com";
+        const href = `mailto:${mail}?subject=${encodeURIComponent("Suggestion for Tripcart")}&body=${encodeURIComponent(String(data.get("message") || ""))}`;
+        fbStatus.className = "form-status is-error";
+        fbStatus.innerHTML = `We couldn't send your note just now. Please try again, or <a href="${href}">email it to ${mail}</a>.`;
+      } finally {
+        fbBtn.classList.remove("is-loading");
+        fbBtn.removeAttribute("aria-busy");
+        fbLabel.textContent = "Send to Ashraf";
+      }
+    });
+
+    const fbReset = fbSuccess && $("[data-fb-reset]", fbSuccess);
+    fbReset && fbReset.addEventListener("click", () => {
+      fb.reset();
+      $$(".has-error", fb).forEach((f) => f.classList.remove("has-error"));
+      fbSuccess.hidden = true;
+      fb.hidden = false;
+      $("#fb-message").focus();
+    });
+  }
 })();
