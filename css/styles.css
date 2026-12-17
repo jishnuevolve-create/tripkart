@@ -344,6 +344,32 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
 .proof-meta { display: grid; gap: .45rem; font-size: .9rem; color: rgba(246,246,244,.75); }
 .proof-meta .stars svg { width: 16px; height: 16px; }
 
+/* ---------- Founder ---------- */
+.founder { position: relative; background: var(--ink-2); padding-block: var(--section); overflow: clip; }
+.founder::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(238,43,51,.55), transparent); }
+.founder-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 7.5rem); align-items: start; }
+.founder-portrait { position: sticky; top: calc(var(--header-h) + 2rem); margin: 0; }
+.founder-portrait::before { content: ""; position: absolute; inset: 1.4rem -1.4rem -1.4rem 1.4rem; border: 1px solid rgba(238,43,51,.45); border-radius: 6px; z-index: 0; }
+.founder-photo { position: relative; z-index: 1; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #dfe1e3; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transform-origin: center 30%; }
+.founder-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(19,20,22,.55)); pointer-events: none; }
+.founder-badge { position: absolute; z-index: 2; left: -1.4rem; top: 2.2rem; display: flex; align-items: center; gap: .8rem; padding: 1rem 1.3rem; background: var(--accent-deep); color: #fff; border-radius: 4px; box-shadow: 0 18px 40px -16px rgba(207,20,28,.6); }
+.founder-badge-num { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; font-weight: 500; }
+.founder-badge-txt { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; line-height: 1.5; }
+.founder-portrait figcaption { position: absolute; z-index: 2; left: 1.6rem; bottom: 1.4rem; display: grid; gap: .2rem; color: #fff; }
+.founder-portrait figcaption strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; line-height: 1.1; }
+.founder-portrait figcaption span { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,246,244,.75); }
+.founder-copy .section-title { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.founder-letter { display: grid; gap: 1.4rem; max-width: 40rem; color: rgba(246,246,244,.74); font-size: 1.02rem; line-height: 1.85; }
+.founder-letter p { margin: 0; }
+.founder-lead { font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.5; color: var(--ivory); }
+.founder-pull { margin: 1.2rem 0; padding: 1.6rem 0 1.6rem 1.8rem; border-left: 2px solid var(--accent); }
+.founder-pull p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.1; color: var(--ivory); }
+.founder-sign { margin-top: clamp(2.4rem, 4vw, 3.4rem); padding-top: 1.8rem; border-top: 1px solid var(--line-d); display: grid; gap: .5rem; max-width: 40rem; }
+.founder-sign-name { font-family: var(--font-display); font-style: italic; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; color: var(--accent); }
+.founder-sign-role { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,246,244,.6); }
+.founder-sign-role em { font-style: normal; color: var(--ivory); margin-left: .8rem; }
+
 /* ---------- Reviews ---------- */
 .reviews { background: var(--ink); padding-block: var(--section); overflow: hidden; }
 .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
@@ -532,6 +558,8 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
   .standard:nth-child(3) { padding-left: 0; }
   .standard:nth-child(n+3) { border-top: 1px solid var(--line-l); }
   .reviews-head { flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .founder-grid { grid-template-columns: 1fr; }
+  .founder-portrait { position: relative; top: 0; max-width: 26rem; margin-right: 1.4rem; }
   .office-grid, .contact-grid { grid-template-columns: 1fr; }
   .office-map { height: 380px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
