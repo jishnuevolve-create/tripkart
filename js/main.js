@@ -153,29 +153,6 @@
     steps.forEach((s) => io.observe(s));
   }
 
-  /* ---------- Services: floating image preview ---------- */
-  const desk = $("[data-desk]");
-  const preview = $("[data-desk-preview]");
-  const pv = { x: 0, y: 0, tx: 0, ty: 0, on: false };
-  if (desk && preview && finePointer && !reduced) {
-    const pimg = $("img", preview);
-    $$(".desk-row", desk).forEach((row) => {
-      row.addEventListener("mouseenter", () => {
-        const src = row.dataset.preview;
-        if (!src) { preview.classList.remove("is-on"); return; }
-        if (pimg.getAttribute("src") !== src) pimg.src = src;
-        preview.classList.add("is-on");
-        pv.on = true;
-      });
-    });
-    desk.addEventListener("mouseleave", () => { preview.classList.remove("is-on"); pv.on = false; });
-    desk.addEventListener("mousemove", (e) => {
-      pv.tx = e.clientX + 28;
-      pv.ty = e.clientY - preview.offsetHeight / 2;
-      if (pv.tx + preview.offsetWidth > innerWidth - 16) pv.tx = e.clientX - preview.offsetWidth - 28;
-    });
-  }
-
   /* ---------- Destinations reel: vertical scroll drives horizontal track ---------- */
   const reel = $("[data-reel]");
   const reelTrack = $("[data-reel-track]");
@@ -303,18 +280,6 @@
   sizeReel();
   frame();
 
-  // Preview follows the pointer with a little lag
-  if (preview && finePointer && !reduced) {
-    const follow = () => {
-      pv.x += (pv.tx - pv.x) * 0.16;
-      pv.y += (pv.ty - pv.y) * 0.16;
-      preview.style.setProperty("--mx", `${pv.x.toFixed(1)}px`);
-      preview.style.setProperty("--my", `${pv.y.toFixed(1)}px`);
-      requestAnimationFrame(follow);
-    };
-    requestAnimationFrame(follow);
-  }
-
   // Send a form, giving up after 20 seconds so a slow or unreachable mail service
   // shows the WhatsApp / call / email fallback instead of "Sending…" forever.
   const postForm = (endpoint, data, ms = 20000) => {
@@ -358,7 +323,8 @@
       email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Please enter a valid email address."),
       travel_type: (v) => (v ? "" : "Please choose how we can help."),
       travellers: (v) => (!v || (Number(v) >= 1 && Number(v) <= 500) ? "" : "Enter a number from 1 to 500."),
-      travel_date: (v) => (!v || v >= (dateInput ? dateInput.min : "") ? "" : "Please choose a date in the future."),
+      destination: (v) => (v.trim().length >= 2 ? "" : "Please tell us where you'd like to go."),
+      travel_date: (v) => (!v ? "Please choose your travel date." : v >= (dateInput ? dateInput.min : "") ? "" : "Please choose a date in the future."),
     };
     const setError = (input, msg) => {
       const field = input.closest(".field");
@@ -443,7 +409,7 @@
       $$(".has-error", form).forEach((f) => f.classList.remove("has-error"));
       success.hidden = true;
       form.hidden = false;
-      $("#f-name").focus();
+      $("#f-dest").focus();
     });
   }
 

@@ -34,7 +34,7 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 
-const REQUIRED = ["name", "phone", "email", "travel_type"];
+const REQUIRED = ["destination", "travel_date", "travel_type", "name", "phone", "email"];
 const TRAVEL_TYPES = ["Flights & tickets", "Holiday or private trip", "Hotels & resorts", "Visa, passport & attestation", "Corporate travel & conferences", "Hajj & Umrah", "Medical tourism", "Something else"];
 
 function json(res, status, body) {

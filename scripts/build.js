@@ -136,7 +136,6 @@ write(
       <p class="updated">Last updated: ${today}</p>
       <h2>What we collect</h2>
       <p>When you request a call-back through this website we collect the details you enter: your name, phone number, email address, the service you need, and, if you choose to share them, your destination, travel date, number of travellers, preferred way to be contacted and any other notes.</p>
-      <p>When you send a suggestion through the "Tell Ashraf directly" form, we receive what you write and, only if you add them, your name and a phone number or email address. Suggestions go to our founder at <a href="mailto:ashraf@flytripcart.com">ashraf@flytripcart.com</a> and are used only to improve our service and, if you ask, to reply to you.</p>
       <h2>How we use it</h2>
       <ul>
         <li>To contact you about your request and prepare travel plans and quotes.</li>

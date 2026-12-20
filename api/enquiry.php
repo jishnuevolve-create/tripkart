@@ -74,7 +74,8 @@ if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Plea
 if (!in_array($data['travel_type'], ALLOWED_TYPES, true)) $errors['travel_type'] = 'Please choose how we can help.';
 if (!in_array($data['contact_pref'], CONTACT_PREFS, true)) $data['contact_pref'] = 'Call';
 if ($data['travellers'] !== '' && (!ctype_digit($data['travellers']) || (int) $data['travellers'] < 1)) $errors['travellers'] = 'Enter the number of travellers.';
-if ($data['travel_date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['travel_date'])) $errors['travel_date'] = 'Please choose a valid date.';
+if (mb_strlen($data['destination']) < 2) $errors['destination'] = "Please tell us where you'd like to go.";
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['travel_date'])) $errors['travel_date'] = 'Please choose your travel date.';
 
 if ($errors) {
     respond(422, ['ok' => false, 'errors' => $errors]);
