@@ -185,7 +185,7 @@ body::after {
 .hero-frame { position: absolute; inset: 0; z-index: -1; overflow: hidden; clip-path: inset(var(--hi, 0px) var(--hi, 0px) var(--hi, 0px) var(--hi, 0px) round var(--hr, 0px)); }
 .hero-slides { position: absolute; inset: 0; z-index: 0; }
 .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease-io); }
-.hero-slide.is-active, .hero-slide.is-leaving { animation: heroDrift 9s linear both; }
+.hero-slide.is-active, .hero-slide.is-leaving { animation: heroDrift 6.5s linear both; }
 .hero-slide.is-active { opacity: 1; z-index: 2; }
 .hero-slide.is-leaving { opacity: 1; z-index: 1; transition: none; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.04 + var(--hs, 0) * 0.1)); }
@@ -199,7 +199,7 @@ body::after {
 .hero-dot span { position: relative; display: block; height: 2px; background: rgba(246,246,244,.28); overflow: hidden; border-radius: 2px; }
 .hero-dot span::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .hero-dot.is-done span::after { transform: scaleX(1); }
-.hero-dot.is-active span::after { animation: heroProgress var(--hero-dur, 6.5s) linear forwards; }
+.hero-dot.is-active span::after { animation: heroProgress var(--hero-dur, 4.5s) linear forwards; }
 .hero.is-paused .hero-dot.is-active span::after, .hero.is-paused .hero-slide.is-active { animation-play-state: paused; }
 .hero-dot:hover span { background: rgba(246,246,244,.5); }
 .hero-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
