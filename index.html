@@ -19,7 +19,7 @@
   <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js", "is-loading");try{if(sessionStorage.getItem("tc-intro"))document.documentElement.classList.add("intro-seen")}catch(e){}</script>
-  <link rel="stylesheet" href="./css/styles.css?v=ac44a10c">
+  <link rel="stylesheet" href="./css/styles.css?v=7f74d4e2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +46,7 @@
   }
   </script>
   <script src="./js/config.js?v=89b21534" defer></script>
-  <script src="./js/main.js?v=9b8c4cc0" defer></script>
+  <script src="./js/main.js?v=6f6f0732" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -118,10 +118,23 @@
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
       <div class="hero-frame" data-hero-frame>
-        <img class="hero-img" data-hero-img
-             src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&amp;fit=crop&amp;w=1920&amp;q=75"
-             srcset="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&amp;fit=crop&amp;w=900&amp;q=72 900w, https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w"
-             sizes="100vw" alt="Private jet on a runway at sunset" fetchpriority="high" width="1920" height="1280">
+        <div class="hero-slides" data-hero-slides>
+          <div class="hero-slide is-active" data-hero-slide data-place="Private aviation">
+            <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&amp;fit=crop&amp;w=1920&amp;q=75" srcset="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&amp;fit=crop&amp;w=900&amp;q=72 900w, https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" fetchpriority="high" sizes="100vw" alt="Private jet on a runway at sunset" width="1920" height="1280">
+          </div>
+          <div class="hero-slide" data-hero-slide data-place="On board" aria-hidden="true">
+            <img data-src="https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?auto=format&amp;fit=crop&amp;w=1920&amp;q=75" data-srcset="https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?auto=format&amp;fit=crop&amp;w=900&amp;q=72 900w, https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" sizes="100vw" alt="Cream leather seats inside a private jet cabin" width="1920" height="1280" decoding="async">
+          </div>
+          <div class="hero-slide" data-hero-slide data-place="Maldives" aria-hidden="true">
+            <img data-src="https://images.unsplash.com/photo-1688949078626-a358f500e063?auto=format&amp;fit=crop&amp;w=1920&amp;q=75" data-srcset="https://images.unsplash.com/photo-1688949078626-a358f500e063?auto=format&amp;fit=crop&amp;w=900&amp;q=72 900w, https://images.unsplash.com/photo-1688949078626-a358f500e063?auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" sizes="100vw" alt="Aerial view of over-water villas in the Maldives" width="1920" height="1280" decoding="async">
+          </div>
+          <div class="hero-slide" data-hero-slide data-place="Dubai" aria-hidden="true">
+            <img data-src="https://images.unsplash.com/photo-1651467606797-e1c660cf3fda?auto=format&amp;fit=crop&amp;w=1920&amp;q=75" data-srcset="https://images.unsplash.com/photo-1651467606797-e1c660cf3fda?auto=format&amp;fit=crop&amp;w=900&amp;q=72 900w, https://images.unsplash.com/photo-1651467606797-e1c660cf3fda?auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" sizes="100vw" alt="Burj Khalifa and the Dubai skyline at dusk" width="1920" height="1280" decoding="async">
+          </div>
+          <div class="hero-slide" data-hero-slide data-place="Amalfi Coast" aria-hidden="true">
+            <img data-src="https://images.unsplash.com/photo-1583844056361-4418a8f2a985?auto=format&amp;fit=crop&amp;w=1920&amp;q=75" data-srcset="https://images.unsplash.com/photo-1583844056361-4418a8f2a985?auto=format&amp;fit=crop&amp;w=900&amp;q=72 900w, https://images.unsplash.com/photo-1583844056361-4418a8f2a985?auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" sizes="100vw" alt="Positano lit up at night on the Amalfi Coast" width="1920" height="1280" decoding="async">
+          </div>
+        </div>
         <div class="hero-shade" aria-hidden="true"></div>
       </div>
       <div class="hero-content container" data-hero-copy>
@@ -137,6 +150,10 @@
         <a class="hero-meta-item" data-google href="https://share.google/wooS5B8pvxaRQ2YwZ" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span><strong>4.9</strong> on Google</span></a>
         <a class="hero-meta-item" href="tel:+919895009816"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Night assistant after 6 PM</a>
         <span class="hero-meta-item"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Emerald Mall, Mavoor Road</span>
+        <div class="hero-nav" data-hero-nav aria-label="Hero photos">
+          <span class="hero-nav-label" aria-live="polite"><b data-hero-count>01</b><span class="hero-nav-total">/ 05</span><span class="hero-nav-place" data-hero-place>Private aviation</span></span>
+          <span class="hero-dots"><button class="hero-dot is-active" type="button" data-hero-dot="0" aria-label="Show photo 1: Private aviation" aria-current="true"><span></span></button><button class="hero-dot" type="button" data-hero-dot="1" aria-label="Show photo 2: On board"><span></span></button><button class="hero-dot" type="button" data-hero-dot="2" aria-label="Show photo 3: Maldives"><span></span></button><button class="hero-dot" type="button" data-hero-dot="3" aria-label="Show photo 4: Dubai"><span></span></button><button class="hero-dot" type="button" data-hero-dot="4" aria-label="Show photo 5: Amalfi Coast"><span></span></button></span>
+        </div>
       </div>
     </section>
 
@@ -153,10 +170,10 @@
       <div class="container story-grid">
         <div class="story-media" aria-hidden="true">
           <div class="story-frame">
-            <img class="is-active" data-story-img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
-            <img data-story-img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
-            <img data-story-img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
-            <img data-story-img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
+            <img class="is-active" data-story-img src="https://images.unsplash.com/photo-1679117349740-c46c819d0373?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
+            <img data-story-img src="https://images.unsplash.com/photo-1732162933717-e87940716e10?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
+            <img data-story-img src="https://images.unsplash.com/photo-1768346564210-f382cdf18375?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
+            <img data-story-img src="https://images.unsplash.com/photo-1639616322896-357c8e5a449a?auto=format&amp;fit=crop&amp;w=1100&amp;q=72" alt="" loading="lazy" width="1100" height="1300">
             <div class="story-counter"><span data-story-num>01</span><span>/ 04</span></div>
           </div>
         </div>
@@ -235,7 +252,7 @@
         </header>
         <div class="stack" data-stack>
           <article class="stack-card" style="--n:0">
-            <div class="stack-media"><img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&amp;fit=crop&amp;w=1400&amp;q=72" alt="Private jet waiting on the tarmac" loading="lazy" width="1400" height="900"></div>
+            <div class="stack-media"><img src="https://images.unsplash.com/photo-1783098269685-49990ec0f9c9?auto=format&amp;fit=crop&amp;w=1400&amp;q=72" alt="Private jet ready on the runway" loading="lazy" width="1400" height="900"></div>
             <div class="stack-body">
               <h3>Business owners &amp; executives</h3>
               <p>Short-notice flights, meetings abroad and the occasional four-day escape, arranged around a calendar that rarely waits.</p>
@@ -246,7 +263,7 @@
             </div>
           </article>
           <article class="stack-card" style="--n:1">
-            <div class="stack-media"><img src="https://images.unsplash.com/photo-1600011689032-8b628b8a8747?auto=format&amp;fit=crop&amp;w=1400&amp;q=72" alt="Infinity pool facing the sea at sunset" loading="lazy" width="1400" height="900"></div>
+            <div class="stack-media"><img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&amp;fit=crop&amp;w=1400&amp;q=72" alt="Infinity pool overlooking the sea at sunset" loading="lazy" width="1400" height="900"></div>
             <div class="stack-body">
               <h3>Families &amp; private holidays</h3>
               <p>Villas, resorts and itineraries paced for everyone, from grandparents to the youngest traveller.</p>
@@ -257,7 +274,7 @@
             </div>
           </article>
           <article class="stack-card" style="--n:2">
-            <div class="stack-media"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&amp;fit=crop&amp;w=1400&amp;q=72" alt="Audience at a conference" loading="lazy" width="1400" height="900"></div>
+            <div class="stack-media"><img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&amp;fit=crop&amp;w=1400&amp;q=72" alt="Speaker addressing a large conference audience" loading="lazy" width="1400" height="900"></div>
             <div class="stack-body">
               <h3>Corporate teams &amp; conferences</h3>
               <p>Delegates, conventions and incentive trips: tickets, rooms and transfers for the whole group, on one booking.</p>
@@ -283,14 +300,14 @@
         </div>
         <div class="reel-viewport">
           <div class="reel-track" data-reel-track>
-            <a class="reel-card" href="#contact" data-enquire-dest="Maldives"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Over-water villas in the Maldives" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">01</span><strong>Maldives</strong><span>Over-water villas and still lagoons</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Switzerland"><img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Swiss Alps above a mountain village" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">02</span><strong>Switzerland</strong><span>Alpine rail, lakes and mountain hotels</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Dubai"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Dubai skyline" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">03</span><strong>Dubai</strong><span>Business, shopping and desert evenings</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Singapore"><img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Marina Bay, Singapore, at night" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">04</span><strong>Singapore</strong><span>A city stopover, done properly</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Bali"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Temple gate in Bali" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">05</span><strong>Bali</strong><span>Private villas and quiet rice terraces</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Italy"><img src="https://images.unsplash.com/photo-1499678329028-101435549a4e?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Cinque Terre village on the Italian coast" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">06</span><strong>Italy</strong><span>The Mediterranean coast, slowly</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Yacht or cruise"><img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Motor yacht on blue water" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">07</span><strong>At sea</strong><span>Yachts and cruises</span></span></a>
-            <a class="reel-card" href="#contact" data-enquire-dest="Kerala"><img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Houseboat on the Kerala backwaters" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">08</span><strong>Kerala</strong><span>Home waters: backwaters and hills</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Maldives"><img src="https://images.unsplash.com/photo-1602002418679-43121356bf41?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Over-water villas in the Maldives" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">01</span><strong>Maldives</strong><span>Over-water villas and still lagoons</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Switzerland"><img src="https://images.unsplash.com/photo-1593186344142-ef775a6e596f?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Red mountain train below snow-capped Swiss peaks" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">02</span><strong>Switzerland</strong><span>Alpine rail, lakes and mountain hotels</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Dubai"><img src="https://images.unsplash.com/photo-1607414851776-f2fcc379fb48?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Dubai skyline across the water at sunset" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">03</span><strong>Dubai</strong><span>Business, shopping and desert evenings</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Singapore"><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Marina Bay Sands, Singapore" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">04</span><strong>Singapore</strong><span>A city stopover, done properly</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Bali"><img src="https://images.unsplash.com/photo-1711609110590-5ad5c4599e56?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Pura Ulun Danu Bratan temple on a lake in Bali" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">05</span><strong>Bali</strong><span>Private villas and quiet rice terraces</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Italy"><img src="https://images.unsplash.com/photo-1612698093158-e07ac200d44e?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Colourful cliffside village above the sea on the Amalfi Coast" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">06</span><strong>Italy</strong><span>The Mediterranean coast, slowly</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Yacht or cruise"><img src="https://images.unsplash.com/photo-1781872324499-e51350ed640e?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Luxury yacht moored in a quiet bay" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">07</span><strong>At sea</strong><span>Yachts and cruises</span></span></a>
+            <a class="reel-card" href="#contact" data-enquire-dest="Kerala"><img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Traditional houseboat on the palm-lined Kerala backwaters" loading="lazy" width="900" height="1200"><span class="reel-body"><span class="reel-no">08</span><strong>Kerala</strong><span>Home waters: backwaters and hills</span></span></a>
             <a class="reel-card reel-end" href="#contact"><span class="reel-body"><span class="reel-no">&#8734;</span><strong>Anywhere else</strong><span>Name it. We'll arrange it.</span><span class="reel-end-cta">Start a request <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
           </div>
         </div>
@@ -518,7 +535,7 @@
 
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-bg" aria-hidden="true"><img data-parallax="60" src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="" loading="lazy" width="1800" height="1200"></div>
+      <div class="contact-bg" aria-hidden="true"><img data-parallax="60" src="https://images.unsplash.com/photo-1683518569933-c52fecde6640?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="" loading="lazy" width="1800" height="1200"></div>
       <div class="container contact-grid">
         <div class="contact-copy">
           <p class="label">Request a call</p>

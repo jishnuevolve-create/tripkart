@@ -197,6 +197,73 @@
     io.observe(counter);
   }
 
+  /* ---------- Hero photo slider ---------- */
+  const heroEl = $("[data-hero]");
+  const slides = $$("[data-hero-slide]");
+  const dots = $$("[data-hero-dot]");
+  if (heroEl && slides.length > 1) {
+    const countEl = $("[data-hero-count]");
+    const placeEl = $("[data-hero-place]");
+    let current = 0;
+    const loadSlide = (s) => {
+      const img = $("img", s);
+      if (img && img.dataset.src) {
+        img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+        delete img.dataset.src; delete img.dataset.srcset;
+      }
+    };
+    const show = (n) => {
+      n = (n + slides.length) % slides.length;
+      if (n === current) return;
+      loadSlide(slides[n]);
+      slides.forEach((s, i) => {
+        if (i !== current) s.classList.remove("is-leaving"); else s.classList.add("is-leaving");
+        s.classList.toggle("is-active", i === n);
+        s.setAttribute("aria-hidden", i === n ? "false" : "true");
+      });
+      dots.forEach((d, i) => {
+        d.classList.remove("is-active");
+        d.classList.toggle("is-done", i < n);
+        if (i === n) { void d.offsetWidth; d.classList.add("is-active"); d.setAttribute("aria-current", "true"); }
+        else d.removeAttribute("aria-current");
+      });
+      if (countEl) countEl.textContent = String(n + 1).padStart(2, "0");
+      if (placeEl) placeEl.textContent = slides[n].dataset.place || "";
+      const left = slides[current];
+      clearTimeout(left._t);
+      left._t = setTimeout(() => left.classList.remove("is-leaving"), 1700);
+      current = n;
+      loadSlide(slides[(n + 1) % slides.length]);
+    };
+    // The progress bar of the active dot is the timer: when it fills, move on.
+    dots.forEach((d, i) => {
+      d.addEventListener("click", () => show(i));
+      d.addEventListener("animationend", () => { if (i === current && !reduced) show(current + 1); });
+    });
+    if (reduced) heroEl.classList.add("is-paused");
+    // Load the second photo once the page has settled, the rest as they come up.
+    window.addEventListener("load", () => {
+      loadSlide(slides[1]);
+      setTimeout(() => slides.forEach(loadSlide), 2500);
+    });
+    // Pause while the hero is off screen or the tab is hidden.
+    let heroVisible = true;
+    const setPaused = () => heroEl.classList.toggle("is-paused", reduced || !heroVisible || document.hidden);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; setPaused(); }, { threshold: 0.2 }).observe(heroEl);
+    }
+    document.addEventListener("visibilitychange", setPaused);
+    // Swipe on touch screens.
+    let sx = null, sy = 0;
+    heroEl.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    heroEl.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+      sx = null;
+    }, { passive: true });
+  }
+
   /* ---------- One scroll loop for all scroll-linked motion ---------- */
   const hero = $("[data-hero]");
   const heroFrame = $("[data-hero-frame]");
