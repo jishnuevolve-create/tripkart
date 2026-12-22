@@ -200,10 +200,7 @@
   /* ---------- Hero photo slider ---------- */
   const heroEl = $("[data-hero]");
   const slides = $$("[data-hero-slide]");
-  const dots = $$("[data-hero-dot]");
   if (heroEl && slides.length > 1) {
-    const countEl = $("[data-hero-count]");
-    const placeEl = $("[data-hero-place]");
     let current = 0;
     const loadSlide = (s) => {
       const img = $("img", s);
@@ -221,25 +218,20 @@
         s.classList.toggle("is-active", i === n);
         s.setAttribute("aria-hidden", i === n ? "false" : "true");
       });
-      dots.forEach((d, i) => {
-        d.classList.remove("is-active");
-        d.classList.toggle("is-done", i < n);
-        if (i === n) { void d.offsetWidth; d.classList.add("is-active"); d.setAttribute("aria-current", "true"); }
-        else d.removeAttribute("aria-current");
-      });
-      if (countEl) countEl.textContent = String(n + 1).padStart(2, "0");
-      if (placeEl) placeEl.textContent = slides[n].dataset.place || "";
       const left = slides[current];
       clearTimeout(left._t);
       left._t = setTimeout(() => left.classList.remove("is-leaving"), 1700);
       current = n;
+      elapsed = 0;
       loadSlide(slides[(n + 1) % slides.length]);
     };
-    // The progress bar of the active dot is the timer: when it fills, move on.
-    dots.forEach((d, i) => {
-      d.addEventListener("click", () => show(i));
-      d.addEventListener("animationend", () => { if (i === current && !reduced) show(current + 1); });
-    });
+    // Move on every 4.5s of visible time; the clock stops while paused.
+    let elapsed = 0;
+    if (!reduced) setInterval(() => {
+      if (heroEl.classList.contains("is-paused")) return;
+      elapsed += 100;
+      if (elapsed >= 4500) show(current + 1);
+    }, 100);
     if (reduced) heroEl.classList.add("is-paused");
     // Load the second photo once the page has settled, the rest as they come up.
     window.addEventListener("load", () => {

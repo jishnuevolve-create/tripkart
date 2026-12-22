@@ -190,19 +190,7 @@ body::after {
 .hero-slide.is-leaving { opacity: 1; z-index: 1; transition: none; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.04 + var(--hs, 0) * 0.1)); }
 @keyframes heroDrift { from { transform: scale(1.14); } to { transform: scale(1); } }
-.hero-nav { display: inline-flex; align-items: center; gap: 1.4rem; margin-left: auto; }
-.hero-nav-label { display: inline-flex; align-items: baseline; gap: .45rem; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(246,246,244,.7); }
-.hero-nav-label b { font-weight: 500; color: var(--ivory); font-size: .9rem; }
-.hero-nav-place { margin-left: .5rem; color: var(--ivory); min-width: 9.5em; }
-.hero-dots { display: inline-flex; gap: .5rem; }
-.hero-dot { width: 2.6rem; height: 1.6rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
-.hero-dot span { position: relative; display: block; height: 2px; background: rgba(246,246,244,.28); overflow: hidden; border-radius: 2px; }
-.hero-dot span::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-.hero-dot.is-done span::after { transform: scaleX(1); }
-.hero-dot.is-active span::after { animation: heroProgress var(--hero-dur, 4.5s) linear forwards; }
-.hero.is-paused .hero-dot.is-active span::after, .hero.is-paused .hero-slide.is-active { animation-play-state: paused; }
-.hero-dot:hover span { background: rgba(246,246,244,.5); }
-.hero-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero.is-paused .hero-slide.is-active { animation-play-state: paused; }
 @keyframes heroProgress { to { transform: scaleX(1); } }
 .hero-shade { position: absolute; inset: 0; background:
   linear-gradient(180deg, rgba(19,20,22,.55) 0%, rgba(19,20,22,0) 28%),
@@ -619,9 +607,6 @@ em .fw.on, .fw.on em { color: var(--accent-deep); }
   .hero-title { font-size: clamp(3.6rem, 19vw, 5.5rem); }
   .hero-ctas .btn { flex: 1 1 100%; }
   .hero-meta { gap: .6rem 1.4rem; font-size: .78rem; }
-  .hero-nav { width: 100%; margin-left: 0; justify-content: space-between; gap: 1rem; padding-top: .4rem; }
-  .hero-nav-place { display: none; }
-  .hero-dot { width: 2rem; }
   .desk-row { grid-template-columns: 2.2rem 1fr 2.4rem; padding: 1.3rem 0; }
   .desk-icon { width: 2.2rem; height: 2.2rem; }
   .desk-icon svg { width: 1.15rem; height: 1.15rem; }
