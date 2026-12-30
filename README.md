@@ -30,6 +30,10 @@ Open http://localhost:8080. The local server also handles the enquiry form and s
 4. Submit a test enquiry and confirm the email arrives.
 5. The suggestions form ("Tell Ashraf directly") posts to `api/feedback.php`, which emails ashraf@flytripcart.com and keeps a copy in `data/feedback.csv`. Send a test suggestion too.
 
+### Automatic upload
+
+`.github/workflows/cpanel.yml` builds the site and uploads it to `public_html` over encrypted FTP. It is started by hand from the Actions tab until the first launch is checked. It needs three repository secrets: `FTP_SERVER` (`svr50.eworld.co.in`, which the server certificate covers), `FTP_USERNAME` and `FTP_PASSWORD`. `data/` on the server is never touched.
+
 ## GitHub Pages
 
 Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to the `gh-pages` branch (served at https://jishnuevolve-create.github.io/tripkart/). GitHub Pages cannot run PHP, so on github.io the form sends enquiries through FormSubmit to info@flytripcart.com. The first enquiry triggers a one-time activation email to that inbox, and enquiries are only delivered after the link in it is clicked. The suggestions form works the same way but sends to ashraf@flytripcart.com, so that inbox gets its own one-time activation email to click.

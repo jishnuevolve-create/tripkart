@@ -1,0 +1,58 @@
+name: Deploy to cPanel (flytripcart.com)
+
+# Uploads the site to public_html over encrypted FTP (FTPS).
+# Started by hand from the Actions tab. After the first launch is checked,
+# add "push: branches: [main]" below so every push goes live on its own.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the FTP secrets exist
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Secret $name is missing"; exit 1; fi
+          done
+
+      - name: Build site
+        run: node scripts/build.js
+
+      # data/ is never uploaded: the server keeps its enquiries there.
+      - name: Collect public files
+        run: |
+          mkdir -p _site/api
+          cp -r .htaccess index.html 404.html css js assets privacy-policy terms sitemap.xml robots.txt _site/
+          cp api/enquiry.php _site/api/
+
+      # Pinned to a commit because this step receives the FTP password.
+      # It only removes files it uploaded itself earlier, never other files on the server.
+      - name: Upload to public_html
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./_site/
+          server-dir: ./
