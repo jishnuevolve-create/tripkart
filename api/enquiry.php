@@ -48,10 +48,19 @@ if (count($hits) >= 5) {
 $hits[] = $now;
 @file_put_contents($rlFile, json_encode(array_values($hits)));
 
+// UTF-8 safe length and cut without the mbstring extension, which some hosts leave off.
+function text_len(string $v): int {
+    $n = preg_match_all('/./us', $v);
+    return $n === false ? strlen($v) : $n;
+}
+function text_cut(string $v, int $start, int $max): string {
+    return preg_match('/^.{0,' . $max . '}/us', $v, $m) ? $m[0] : substr($v, $start, $max);
+}
+
 function field(string $key, int $max = 200): string {
     $v = trim((string) ($_POST[$key] ?? ''));
     $v = preg_replace('/[\r\n]+/', ' ', $v) ?? '';
-    return mb_substr($v, 0, $max);
+    return text_cut($v, 0, $max);
 }
 
 $data = [
@@ -63,18 +72,18 @@ $data = [
     'travel_date' => field('travel_date', 10),
     'travellers'  => field('travellers', 4),
     'contact_pref'=> field('contact_pref', 10),
-    'message'     => mb_substr(trim((string) ($_POST['message'] ?? '')), 0, 1500),
+    'message'     => text_cut(trim((string) ($_POST['message'] ?? '')), 0, 1500),
     'page'        => field('page', 200),
 ];
 
 $errors = [];
-if (mb_strlen($data['name']) < 2) $errors['name'] = 'Please enter your full name.';
+if (text_len($data['name']) < 2) $errors['name'] = 'Please enter your full name.';
 if (strlen(preg_replace('/\D/', '', $data['phone'])) < 7 || !preg_match('/^[0-9+()\-\s]+$/', $data['phone'])) $errors['phone'] = 'Please enter a valid phone number.';
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please enter a valid email address.';
 if (!in_array($data['travel_type'], ALLOWED_TYPES, true)) $errors['travel_type'] = 'Please choose how we can help.';
 if (!in_array($data['contact_pref'], CONTACT_PREFS, true)) $data['contact_pref'] = 'Call';
-if ($data['travellers'] !== '' && (!ctype_digit($data['travellers']) || (int) $data['travellers'] < 1)) $errors['travellers'] = 'Enter the number of travellers.';
-if (mb_strlen($data['destination']) < 2) $errors['destination'] = "Please tell us where you'd like to go.";
+if ($data['travellers'] !== '' && (!preg_match('/^[0-9]+$/', $data['travellers']) || (int) $data['travellers'] < 1)) $errors['travellers'] = 'Enter the number of travellers.';
+if (text_len($data['destination']) < 2) $errors['destination'] = "Please tell us where you'd like to go.";
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['travel_date'])) $errors['travel_date'] = 'Please choose your travel date.';
 
 if ($errors) {
@@ -89,10 +98,10 @@ $isNew = !is_file($csv);
 $saved = false;
 if ($fh = @fopen($csv, 'a')) {
     if (flock($fh, LOCK_EX)) {
-        if ($isNew) fputcsv($fh, array_merge(['received_at', 'ip'], array_keys($data)));
+        if ($isNew) fputcsv($fh, array_merge(['received_at', 'ip'], array_keys($data)), ',', '"', '\\');
         // Prefix cells that could be read as spreadsheet formulas
         $row = array_map(fn($v) => preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v, array_values($data));
-        $saved = fputcsv($fh, array_merge([date('c'), $ip], $row)) !== false;
+        $saved = fputcsv($fh, array_merge([date('c'), $ip], $row), ',', '"', '\\') !== false;
         flock($fh, LOCK_UN);
     }
     fclose($fh);

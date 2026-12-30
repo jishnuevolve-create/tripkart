@@ -216,6 +216,7 @@ a.hero-meta-item:hover { color: var(--ivory); }
 
 /* ---------- Split words ---------- */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+em .w { padding-right: .14em; margin-right: -.14em; } /* room for the overhang of italic letters */
 .wi { display: inline-block; transform: translateY(105%); transition: transform 1.2s var(--ease); transition-delay: calc(var(--wi) * 55ms); }
 .is-visible .wi { transform: none; }
 .hero-title.split-ready .wi { transform: none; transition: none; animation: wordUp 1.4s var(--ease) both; animation-delay: calc(var(--wi) * 90ms + var(--intro-delay, 0ms) + 150ms); }

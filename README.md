@@ -32,7 +32,7 @@ Open http://localhost:8080. The local server also handles the enquiry form and s
 
 ### Automatic upload
 
-`.github/workflows/cpanel.yml` builds the site and uploads it to `public_html` over encrypted FTP. It is started by hand from the Actions tab until the first launch is checked. It needs three repository secrets: `FTP_SERVER` (`svr50.eworld.co.in`, which the server certificate covers), `FTP_USERNAME` and `FTP_PASSWORD`. `data/` on the server is never touched.
+`.github/workflows/cpanel.yml` builds the site and uploads it to `public_html` over encrypted FTP. It runs on every push to `main`, or by hand from the Actions tab. It needs three repository secrets: `FTP_SERVER` (`svr50.eworld.co.in`, which the server certificate covers), `FTP_USERNAME` and `FTP_PASSWORD`. `data/` on the server is never touched.
 
 ## GitHub Pages
 

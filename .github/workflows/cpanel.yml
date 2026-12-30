@@ -1,9 +1,10 @@
 name: Deploy to cPanel (flytripcart.com)
 
 # Uploads the site to public_html over encrypted FTP (FTPS).
-# Started by hand from the Actions tab. After the first launch is checked,
-# add "push: branches: [main]" below so every push goes live on its own.
+# Runs on every push to main, or by hand from the Actions tab.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
